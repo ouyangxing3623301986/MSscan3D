@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MSscan3D - 全球领先的高精度三维扫描系统 (5微米-80微米极限精度)</title>
-    <!-- 优先最快加载主样式表，更新防缓存版本号 -->
+    <title>MSscan3D v1.1.0.0 - 纯 C++17 工业级高精度三维光学测量与标定系统</title>
+    <!-- 优先最快加载主样式表，并叠加 v1.1.0.0 曜石黑×工业钛金旗舰样式表 -->
     <link rel="stylesheet" href="style.css?v=3.5.0">
+    <link rel="stylesheet" href="v11_flagship.css?v=1.1.0">
     <!-- 关键首屏防护打底样式：防止网络缓慢时页面出现白底黑字裸奔 -->
     <style>
         html, body {
@@ -56,14 +57,14 @@
             </a>
             <nav class="nav-menu">
                 <a href="#home" class="nav-link active">首页</a>
-                <a href="#features" class="nav-link">软件介绍</a>
+                <a href="#features" class="nav-link">核心亮点</a>
+                <a href="#workflow-showcase" class="nav-link">牙模实拍</a>
+                <a href="#preview3d" class="nav-link">3D样件</a>
                 <a href="#video-demo" class="nav-link">演示视频</a>
-                <a href="#preview3d" class="nav-link">3D样件库</a>
-                <a href="#tutorial" class="nav-link">使用教程</a>
-                <a href="manual.html" target="_blank" rel="noopener noreferrer" class="nav-link">使用手册 📖</a>
-                <a href="#download" class="nav-link">软件下载</a>
+                <a href="#sdk-section" class="nav-link">SDK开发</a>
+                <a href="#download" class="nav-link">下载与手册</a>
                 <a href="https://item.taobao.com/item.htm?id=985724183171&mi_id=0000mrpltarPurDAT1KokD_Az7VbFK-FoJP82nply5dtryY&spm=a21xtw.29978516.0.0&xxc=shop" target="_blank" rel="noopener noreferrer" class="nav-btn-sm">淘宝店铺 <i class="fa-solid fa-cart-shopping"></i></a>
-                <a href="index_en.html" class="nav-link lang-switch">English <i class="fa-solid fa-globe"></i></a>
+                <a href="index_en.html" class="nav-link lang-switch" title="Switch to English">EN <i class="fa-solid fa-globe"></i></a>
             </nav>
             <div class="mobile-menu-btn">
                 <i class="fa-solid fa-bars"></i>
@@ -71,60 +72,65 @@
         </div>
     </header>
 
-    <!-- ==================== 分类板块 1：首页 (Home Section) ==================== -->
+    <!-- ==================== 板块 1：曜石黑×钛金旗舰首屏 (Hero Section) ==================== -->
     <section id="home" class="tab-section">
-        <div class="hero-bg-glow"></div>
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="badge badge-flagship"><span class="badge-dot-pulse"></span> 自主研发结构光核心算法 • 5μm - 80μm 极限量测标定体系</div>
-                <h1 class="hero-title-flagship">MSscan3D 工业级高精<br><span class="gradient-text-titanium">三维光学测量与标定系统</span></h1>
-                <p class="hero-desc-flagship">
-                    基于高精度相移结构光多频外差相位解包裹算法，搭配微米级双目立体视觉模型，实现 <b>5 微米至 80 微米</b> 极限级高保真三维点云重建。全面兼容家用投影、工业硬触发光机与主流工业相机，开箱即扫，赋能工业逆向与精密质检。
-                </p>
-                <div class="hero-buttons">
-                    <a href="#download" class="btn btn-primary nav-action-btn btn-laser-glow">
-                        <span class="btn-icon"><i class="fa-solid fa-download"></i></span>
-                        <span class="btn-text">免费下载主程序 (1.06GB)<small>最新稳定版 v3.3 (解压直接运行)</small></span>
-                    </a>
-                    <a href="https://item.taobao.com/item.htm?id=985724183171&mi_id=0000mrpltarPurDAT1KokD_Az7VbFK-FoJP82nply5dtryY&spm=a21xtw.29978516.0.0&xxc=shop" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-pro">
-                        <span class="btn-icon"><i class="fa-solid fa-cart-shopping"></i></span>
-                        <span class="btn-text">淘宝官方购买<small>获取全套硬件配件包</small></span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-num">5<small>微米</small></span>
-                        <span class="stat-label">极限单幅重建精度</span>
+        <div class="container">
+            <div class="hero-v11-grid">
+                <!-- 左侧：旗舰主标题、核心卖点、转化按钮与 4 项真机实测指标 -->
+                <div>
+                    <div class="hero-badge-v11">
+                        <span class="hero-badge-dot"></span>
+                        <span>纯 C++17 / Qt6 原生引擎 • 正式发布 v1.1.0.0</span>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-num">1200<small>万</small></span>
-                        <span class="stat-label">超清工业双目点云密度</span>
+                    <h1 class="hero-h1-v11">
+                        MSscan3D 工业级<br>
+                        <span class="gold-text">高精度三维扫描与逆向系统</span>
+                    </h1>
+                    <p class="hero-lead-v11">
+                        彻底告别 .NET 依赖，基于<b>纯 C++17 + 多频外差相移结构光</b>重构核心引擎。兼容海康/迈德工业相机与硬触发光机，实机 8 步自动转台牙模标定精度达 <b>9.47 μm</b>，一次输出 <b>177 万面</b>水密网格，并原生集成<b>手机局域网免 App 遥控、逆向 CAD 工作台与 61 函数 C-SDK v1.1</b>。
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#download" class="btn-gold-hero nav-action-btn">
+                            <i class="fa-solid fa-download"></i>
+                            <span>免费下载 v1.1.0.0<small>纯 C++17 免 .NET • 861MB 全内置安装包</small></span>
+                        </a>
+                        <a href="assets/docs/MSscan3D_使用与开发完全手册_v1.1.pdf" target="_blank" rel="noopener noreferrer" class="btn-glass-hero">
+                            <i class="fa-solid fa-file-pdf" style="color: #ffd859;"></i>
+                            <span>19 页图文 PDF 手册<small>标定、扫描、脚本与 SDK 全攻略</small></span>
+                        </a>
+                        <a href="https://item.taobao.com/item.htm?id=985724183171&mi_id=0000mrpltarPurDAT1KokD_Az7VbFK-FoJP82nply5dtryY&spm=a21xtw.29978516.0.0&xxc=shop" target="_blank" rel="noopener noreferrer" class="btn-glass-hero">
+                            <i class="fa-solid fa-cart-shopping" style="color: #38bdf8;"></i>
+                            <span>淘宝官方旗舰店<small>购整机享 1 对 1 远程调试指导</small></span>
+                        </a>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-num">0.3<small>秒</small></span>
-                        <span class="stat-label">单幅相移快速重构</span>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-image-area">
-                <!-- 模拟软件主界面 (UI Mockup 带动态激光扫描线) -->
-                <div class="software-window-mockup flagship-window">
-                    <div class="window-header">
-                        <span class="window-title"><i class="fa-solid fa-microchip" style="color: #00f2fe; margin-right: 6px;"></i> MSscan3D v3.3.24.7 (64位) - 工业级高精度三维扫描系统</span>
-                        <div class="window-controls-win">
-                            <span class="win-btn"><i class="fa-regular fa-window-minimize"></i></span>
-                            <span class="win-btn"><i class="fa-regular fa-square"></i></span>
-                            <span class="win-btn win-close"><i class="fa-solid fa-xmark"></i></span>
+                    <div class="hero-metrics-4">
+                        <div class="hm-card">
+                            <div class="hm-val">9.47<span>μm</span></div>
+                            <div class="hm-lbl">实机标定重投影精度</div>
+                        </div>
+                        <div class="hm-card">
+                            <div class="hm-val">3.58<span>秒</span></div>
+                            <div class="hm-lbl">500万双目单幅重建</div>
+                        </div>
+                        <div class="hm-card">
+                            <div class="hm-val">177<span>万面</span></div>
+                            <div class="hm-lbl">8步转台牙模水密网</div>
+                        </div>
+                        <div class="hm-card">
+                            <div class="hm-val">61<span>函数</span></div>
+                            <div class="hm-lbl">标准 C-SDK 二次开发</div>
                         </div>
                     </div>
-                    <div class="window-body">
-                        <!-- 动态高精激光扫描光束 -->
-                        <div class="laser-scanner-line"></div>
-                        <!-- 真实的 MSscan3D 3.3 Pro 软件主界面大片 (带电钻高精度扫描网格展示) -->
-                        <img src="assets/images/software_interface.png" alt="MSscan3D 高精度扫描软件主界面" class="software-screenshot-img">
-                        <div class="scanner-status">
-                            <span class="status-dot pulsed"></span>
-                            <span class="status-text">万能插件加载器联机就绪 • 家用投影仪 & 硬触发工业光机自适应</span>
+                </div>
+
+                <!-- 右侧：v1.1.0.0 曜石黑工作台实机大片（带激光扫光动效 + 点击灯箱放大） -->
+                <div class="hero-stage-card">
+                    <div class="hero-stage-inner" onclick="openV11Lightbox('assets/images/v11/07_dental_final_dark.webp', 'MSscan3D v1.1.0.0 曜石黑工作台 — 1,773,979 面高精度牙模实机扫描成品')">
+                        <div class="hero-laser-beam"></div>
+                        <img src="assets/images/v11/07_dental_final_dark.webp" alt="MSscan3D v1.1.0.0 曜石黑工业工作台与 177 万面高精度牙模实拍">
+                        <div class="hero-float-chip">
+                            <span class="chip-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> v1.1.0.0 真机原图（点击放大）</span>
+                            <span>海康 500W 双目 • 1,773,979 面 • RMS 13.4 μm</span>
                         </div>
                     </div>
                 </div>
@@ -132,108 +138,317 @@
         </div>
     </section>
 
-    <!-- ==================== 分类板块 2：软件介绍 (Software Slideshow Section) ==================== -->
-    <section id="features" class="tab-section software-intro-section">
+    <!-- ==================== 板块 2：苹果风 Bento Grid（6 大旗舰能力错落卡片墙） ==================== -->
+    <section id="features" class="tab-section">
         <div class="container">
             <div class="section-header">
-                <h2>软件介绍 • <span class="gradient-text">工业级自研算法成果报告</span></h2>
-                <p>以大厂发布会 PPT 的硬核视角，深度剖析并展示 MSscan3D 核心标定、重建、剖切与三维检测黑科技：</p>
+                <span class="section-kicker"><i class="fa-solid fa-layer-group"></i> FLAGSHIP CAPABILITIES</span>
+                <h2>六大旗舰能力 • <span class="gold-text">从硬件采集到逆向质检</span></h2>
+                <p>全部采用 MSscan3D v1.1.0.0 真机实拍截图（点击任意画面均可全屏放大检视细节）：</p>
             </div>
-            
-            <div class="ppt-presentation-layout">
-                <!-- 左栏：高光 3D 悬浮软件截图展示窗 (带磨砂玻璃 Mockup 框) -->
-                <div class="ppt-image-viewport">
-                    <div class="software-window-mockup ppt-window-effect">
-                        <div class="window-header">
-                            <span class="window-title" id="ppt-window-title">MSScan3D v3.3.24.7 (64位) - 工业级高精度三维扫描系统</span>
-                            <div class="window-controls-win">
-                                <span class="win-btn"><i class="fa-regular fa-window-minimize"></i></span>
-                                <span class="win-btn"><i class="fa-regular fa-square"></i></span>
-                                <span class="win-btn win-close"><i class="fa-solid fa-xmark"></i></span>
-                            </div>
-                        </div>
-                        <div class="window-body">
-                            <!-- 动态切换的图片，默认加载 Slide 1 -->
-                            <img src="assets/images/scanner_hardware.png" alt="MSscan3D 功能演示" id="ppt-main-image" class="ppt-screenshot-img">
-                            <div class="scanner-status">
-                                <span class="status-dot pulsed"></span>
-                                <span class="status-text" id="ppt-status-text">系统就绪 • 欢迎使用桌面式高精度扫描仪系统</span>
-                            </div>
+
+            <div class="bento-grid-v11">
+                <!-- 卡片 1（宽 7 格）：手机局域网免 App 无线遥控 -->
+                <div class="bento-card bento-span-7">
+                    <div class="bento-head">
+                        <span class="bento-pill"><i class="fa-solid fa-mobile-screen-button"></i> v1.1 独家首发</span>
+                        <h3>手机局域网免 App 无线遥控</h3>
+                        <p>电脑主机离扫描台较远也不用反复跑动！微信/浏览器扫一扫电脑二维码，直接把手机变成无线遥控手柄：支持「扫描控制」「标定监控」「硬件与转台」三大面板，实时查看左/右双目画面与 3D 视口快照。</p>
+                        <div class="bento-switch-bar">
+                            <button type="button" class="bento-mini-tab active" onclick="switchBentoImg(this, 'bento-img-remote', 'assets/images/v11/14_mobile_remote_phones.webp', '手机三页签无线遥控实拍（标定 / 扫描 / 硬件转台）')">手机三页签实拍</button>
+                            <button type="button" class="bento-mini-tab" onclick="switchBentoImg(this, 'bento-img-remote', 'assets/images/v11/13_mobile_remote_pc.webp', '电脑端一键开启手机遥控二维码配对窗口')">电脑端扫码窗</button>
                         </div>
                     </div>
+                    <div class="bento-media contain-media" onclick="openV11Lightbox(document.getElementById('bento-img-remote').src, document.getElementById('bento-img-remote').alt)">
+                        <img id="bento-img-remote" src="assets/images/v11/14_mobile_remote_phones.webp" alt="手机三页签无线遥控实拍（标定 / 扫描 / 硬件转台）" loading="lazy">
+                    </div>
                 </div>
 
-                <!-- 右栏：PPT 报告详情阐述卡片 -->
-                <div class="ppt-text-card">
-                    <div class="ppt-page-indicator">
-                        <span class="page-badge" id="ppt-page-badge">SLIDE 01 / 06</span>
+                <!-- 卡片 2（宽 5 格）：内置全功能逆向 CAD 工作台 -->
+                <div class="bento-card bento-span-5">
+                    <div class="bento-head">
+                        <span class="bento-pill cyan"><i class="fa-solid fa-compass-drafting"></i> 逆向抄数利器</span>
+                        <h3>内置全功能逆向 CAD 工作台</h3>
+                        <p>无需频繁切换昂贵第三方软件，内置平面、圆柱、圆锥、球面自动拟合与空间特征提取，剖面草图与特征树一键导出。</p>
                     </div>
-                    <h3 class="ppt-slide-title" id="ppt-slide-title">中国智造 • 开启全新高精三维视界</h3>
-                    <p class="ppt-slide-description" id="ppt-slide-desc">
-                        开机即现宏伟大气的自研起始欢迎界面。系统支持双目相机与投影仪全自动自适应，傻瓜式即插即用，彻底降低高精度三维扫描的物理门槛。
-                    </p>
-                    
-                    <div class="ppt-bullet-box">
-                        <h4 class="bullet-title"><i class="fa-solid fa-list-check"></i> 核心看点与算法突破：</h4>
-                        <ul class="ppt-bullet-list" id="ppt-bullet-list">
-                            <li>微步控制电动旋转台自适应通信</li>
-                            <li>全金属升降光学传感器横梁稳定配合</li>
-                            <li>开机即现“中国智造 走向世界”自豪视窗</li>
-                        </ul>
+                    <div class="bento-media" onclick="openV11Lightbox('assets/images/v11/16_reverse_cad.webp', 'MSscan3D 内置逆向 CAD 特征拟合与工作台')">
+                        <img src="assets/images/v11/16_reverse_cad.webp" alt="MSscan3D 内置逆向 CAD 特征拟合工作台" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- 卡片 3（宽 6 格）：GOM 同款 3-2-1 精确方向调整 -->
+                <div class="bento-card bento-span-6">
+                    <div class="bento-head">
+                        <span class="bento-pill"><i class="fa-solid fa-up-down-left-right"></i> 坐标系找正</span>
+                        <h3>GOM 同款 3-2-1 精确方向调整</h3>
+                        <p>支持经典 3-2-1 基准面/轴线/原点找正、三点贴地及六自由度微米级微调，扫描完即刻对齐标准世界坐标系，直通 SolidWorks / UG / Catia。</p>
+                    </div>
+                    <div class="bento-media" onclick="openV11Lightbox('assets/images/v11/15_orient_gom321.webp', 'GOM 同款 3-2-1 精确坐标系方向调整面板')">
+                        <img src="assets/images/v11/15_orient_gom321.webp" alt="GOM 同款 3-2-1 精确方向调整界面" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- 卡片 4（宽 6 格）：可视化卡片流脚本画板 -->
+                <div class="bento-card bento-span-6">
+                    <div class="bento-head">
+                        <span class="bento-pill cyan"><i class="fa-solid fa-diagram-project"></i> 产线自动化</span>
+                        <h3>可视化卡片流脚本画板</h3>
+                        <p>零编程基础也能搭建自动检测产线！拖拽组合「曝光调节 → 转台旋转 → 结构光扫描 → ICP 对齐 → 水密合并 → 自动导出」节点卡片，一键循环无人值守作业。</p>
+                    </div>
+                    <div class="bento-media" onclick="openV11Lightbox('assets/images/v11/12_script_flow.webp', '可视化卡片流自动化脚本编排画板')">
+                        <img src="assets/images/v11/12_script_flow.webp" alt="可视化卡片流脚本编排画板" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- 卡片 5（宽 7 格）：7 类标记点动态参考 & 计量级三标签报告 -->
+                <div class="bento-card bento-span-7">
+                    <div class="bento-head">
+                        <span class="bento-pill"><i class="fa-solid fa-bullseye"></i> 计量级标定体系</span>
+                        <h3>7 类标记点动态参考 &amp; 三标签精度报告</h3>
+                        <p>支持 3mm/6mm/12mm 编码点与普通点共 7 种工业标记点动态拼接，标定完成后自动出具包含重投影误差、外参矩阵与镜头畸变曲线的计量级三标签精度体检报告。</p>
+                        <div class="bento-switch-bar">
+                            <button type="button" class="bento-mini-tab active" onclick="switchBentoImg(this, 'bento-img-calib', 'assets/images/v11/10_calib_report.webp', '计量级三标签标定精度体检报告（9.47 μm）')">三标签精度报告</button>
+                            <button type="button" class="bento-mini-tab" onclick="switchBentoImg(this, 'bento-img-calib', 'assets/images/v11/17b_settings_markers.webp', '7 类工业标记点尺寸与反光参数配置面板')">7 类标记点设置</button>
+                        </div>
+                    </div>
+                    <div class="bento-media" onclick="openV11Lightbox(document.getElementById('bento-img-calib').src, document.getElementById('bento-img-calib').alt)">
+                        <img id="bento-img-calib" src="assets/images/v11/10_calib_report.webp" alt="计量级三标签标定精度体检报告（9.47 μm）" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- 卡片 6（宽 5 格）：Ed25519 V2 工业相机硬件加密狗 -->
+                <div class="bento-card bento-span-5">
+                    <div class="bento-head">
+                        <span class="bento-pill cyan"><i class="fa-solid fa-shield-halved"></i> 免插 U 盘加密狗</span>
+                        <h3>Ed25519 V2 工业相机硬件授权</h3>
+                        <p>采用非对称 Ed25519 数字签名将永久授权安全写入海康相机非易失存储区，更换电脑插上相机即自动识别激活，零联网依赖。</p>
+                    </div>
+                    <div class="bento-media" onclick="openV11Lightbox('assets/images/v11/18_license_v2_active.webp', 'Ed25519 V2 工业相机硬件离线永久授权状态')">
+                        <img src="assets/images/v11/18_license_v2_active.webp" alt="Ed25519 V2 工业相机硬件永久授权面板" loading="lazy">
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- 下方：上一页/下一页导航与圆点指示器 -->
-            <div class="ppt-navigation-bar">
-                <button class="btn btn-outline btn-ppt-nav" id="ppt-prev-btn" onclick="prevSlide()">
-                    <i class="fa-solid fa-chevron-left"></i> 上一页
-                </button>
-                <div class="ppt-dots-wrapper" id="ppt-dots-container">
-                    <!-- 圆点由 JS 自动渲染 -->
-                </div>
-                <button class="btn btn-outline btn-ppt-nav" id="ppt-next-btn" onclick="nextSlide()">
-                    下一页 <i class="fa-solid fa-chevron-right"></i>
-                </button>
+    <!-- ==================== 互动展台 A：黑金 / 浅色双皮肤鼠标拖拽对比滑块 ==================== -->
+    <section id="theme-compare" class="theme-compare-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker"><i class="fa-solid fa-sliders"></i> DUAL THEME WORKSPACE</span>
+                <h2>曜石黑 × 明亮浅色 • <span class="gold-text">一键丝滑切换双皮肤</span></h2>
+                <p>无论是在暗室光学实验室还是明亮工业车间，都能获得清晰舒适的视觉体验。<b>按住中间金色滑块左右拖动</b>，实时对比双工作台真实界面：</p>
             </div>
 
-            <!-- ==================== 新增：MSscan3D 核心条纹扫描与重建工作流 ==================== -->
-            <div class="workflow-section">
-                <div class="section-header" style="margin-bottom: 30px;">
-                    <h3 style="font-size: 20px; font-weight: 700; text-align: center;">核心技术解析 • <span class="gradient-text">相移结构光三维重建工作流</span></h3>
-                    <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 6px;">
-                        自研高精度标定与光栅投影匹配算法，秒级实现从光影投影到亚微米级点云生成的全流程：
-                    </p>
+            <div class="compare-shell">
+                <div class="compare-stage" id="theme-compare-stage" aria-label="双皮肤实时拖拽对比区域">
+                    <!-- 底层右侧：浅色工作台皮肤（1:1 像素对齐原图） -->
+                    <img class="cmp-base" src="assets/images/v11/compare_light.webp" alt="MSscan3D v1.1.0.0 极简明亮浅色工作台皮肤">
+                    <!-- 顶层左侧：曜石黑皮肤（通过 clip-path 1:1 像素对齐精准裁切） -->
+                    <img class="cmp-top" id="theme-compare-top" src="assets/images/v11/compare_dark.webp" alt="MSscan3D v1.1.0.0 曜石黑工作台皮肤">
+                    <span class="compare-label left"><i class="fa-solid fa-moon"></i> 曜石黑皮肤<span class="lbl-ext">（暗室推荐）</span></span>
+                    <span class="compare-label right"><i class="fa-solid fa-sun"></i> 明亮浅色皮肤<span class="lbl-ext">（车间强光）</span></span>
+                    <div class="compare-divider" id="theme-compare-divider"></div>
+                    <div class="compare-handle" id="theme-compare-handle" title="左右拖动对比"><i class="fa-solid fa-arrows-left-right"></i></div>
                 </div>
-                
-                <div class="workflow-steps">
-                    <!-- 步骤1 -->
-                    <div class="workflow-step-card">
-                        <div class="workflow-step-num">Step 01</div>
-                        <div class="workflow-step-icon"><i class="fa-solid fa-lightbulb"></i></div>
-                        <h4>01. 硬件光栅投影</h4>
-                        <p>自研高对比度光机模组向待测工件表面高速投射精细编码的多频相移正弦条纹，将物理空间几何三维特征编码为相移光影信号。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 互动展台 B：实机牙模 5 步全流程交互时间轴 ==================== -->
+    <section id="workflow-showcase" class="workflow-section-v11">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker"><i class="fa-solid fa-tooth"></i> REAL DENTAL SCAN BENCHMARK</span>
+                <h2>真机实测全纪录 • <span class="gold-text">牙模 5 步微米级质检</span></h2>
+                <p>点击左侧任意工序步骤，切换查看 MSscan3D v1.1.0.0 搭载双目 500 万海康相机 + 电动转台的全程实拍画面与实测精度数据：</p>
+            </div>
+
+            <div class="workflow-split">
+                <!-- 左侧：5 步可点击步骤卡片 -->
+                <div class="wf-steps-col">
+                    <button type="button" class="wf-step-btn active" onclick="switchWorkflowStep(0, this)">
+                        <span class="wf-num">01</span>
+                        <div>
+                            <h4>双目微米级标定与畸变校正 <span class="wf-metric-tag">实测 9.47 μm</span></h4>
+                            <p>自动识别高精度圆点标定板并解算内外参矩阵，将空间重投影误差牢牢锁定在微米级。</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="wf-step-btn" onclick="switchWorkflowStep(1, this)">
+                        <span class="wf-num">02</span>
+                        <div>
+                            <h4>500 万双目结构光条纹采集 <span class="wf-metric-tag">3.58 秒 / 幅</span></h4>
+                            <p>微秒级硬触发同步投射多频外差正弦相移光栅，左右工业相机同步抓拍高信噪比畸变条纹。</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="wf-step-btn" onclick="switchWorkflowStep(2, this)">
+                        <span class="wf-num">03</span>
+                        <div>
+                            <h4>8 步自动转台 360° 全自动连扫 <span class="wf-metric-tag">8 视角全覆盖</span></h4>
+                            <p>微步电动转台每 45° 自动旋转并触发扫描，自动平面剖切滤除托盘背景，全程无人值守。</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="wf-step-btn" onclick="switchWorkflowStep(3, this)">
+                        <span class="wf-num">04</span>
+                        <div>
+                            <h4>自动 ICP 配准与水密网格融合 <span class="wf-metric-tag">177 万面 · RMS 13.4 μm</span></h4>
+                            <p>多视角点云一键高精度全局优化对齐并融合为 1,773,979 面精细网格，齿冠窝沟纤毫毕现。</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="wf-step-btn" onclick="switchWorkflowStep(4, this)">
+                        <span class="wf-num">05</span>
+                        <div>
+                            <h4>3D 体偏差色谱精准质量检测 <span class="wf-metric-tag">平均偏差 9.8 μm</span></h4>
+                            <p>内置工业级 CAV 3D 偏差色谱对比分析，红黄绿蓝直观标示公差带，一键输出检测结论。</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- 右侧：动态高清实拍大图展台 -->
+                <div class="wf-stage-col">
+                    <div class="wf-img-box" onclick="openV11Lightbox(document.getElementById('wf-main-img').src, document.getElementById('wf-cap-title').textContent)">
+                        <img id="wf-main-img" src="assets/images/v11/02_calib_workbench.webp" alt="Step 01 双目微米级标定与畸变校正工作台">
                     </div>
-                    <!-- 步骤2 -->
-                    <div class="workflow-step-card">
-                        <div class="workflow-step-num">Step 02</div>
-                        <div class="workflow-step-icon"><i class="fa-solid fa-camera"></i></div>
-                        <h4>02. 双目微秒同步</h4>
-                        <p>两台高感光度全局快门工业相机进行微秒级硬件同步触发，以不同空间几何视角精准采集带有物体三维特征的畸变条纹图像。</p>
+                    <div class="wf-caption-bar">
+                        <b id="wf-cap-title">Step 01 · 双目微米级标定工作台（实测重投影精度 9.47 μm）</b>
+                        <span id="wf-cap-meta"><i class="fa-solid fa-magnifying-glass-plus"></i> 点击上方大图可高清全屏查看</span>
                     </div>
-                    <!-- 步骤3 -->
-                    <div class="workflow-step-card">
-                        <div class="workflow-step-num">Step 03</div>
-                        <div class="workflow-step-icon"><i class="fa-solid fa-calculator"></i></div>
-                        <h4>03. 核心算法解析</h4>
-                        <p>MSscan3D 算法引擎对采集图像进行亚像素边缘提取、相位展开、多频外差相位计算以及双目系统极线校正与三角测距几何解算。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 板块 4：标准 C-SDK v1.1 二次开发开发者专区 ==================== -->
+    <section id="sdk-section" class="sdk-section-v11">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker"><i class="fa-solid fa-code"></i> DEVELOPER ECOSYSTEM</span>
+                <h2>开放标准 C-SDK v1.1 • <span class="gold-text">61 项接口无缝集成产线</span></h2>
+                <p>面向高校科研、工业视觉集成商与非标自动化设备厂商：随安装包直接自带 <b>MSscan3D_SDK.dll</b> 与全套多语言示例源码，10 分钟跑通二次开发：</p>
+            </div>
+
+            <div class="sdk-grid">
+                <!-- 左侧：4 大开发者卖点 -->
+                <div class="sdk-feat-list">
+                    <div class="sdk-feat-item">
+                        <div class="sdk-feat-ico"><i class="fa-solid fa-cubes"></i></div>
+                        <div>
+                            <h4>标准 C ABI · 61 个全流程导出接口</h4>
+                            <p>覆盖引擎初始化、相机参数调节、投影光机控制、转台联动、标定解算、单次/多步扫描、网格对齐合并、3D 偏差检测与 STL/PLY/OBJ 导出。</p>
+                        </div>
                     </div>
-                    <!-- 步骤4 -->
-                    <div class="workflow-step-card">
-                        <div class="workflow-step-num">Step 04</div>
-                        <div class="workflow-step-icon"><i class="fa-solid fa-cube"></i></div>
-                        <h4>04. 秒级点云重建</h4>
-                        <p>瞬间融合计算生成数百万点的高稠密点云，自研后台自动执行噪声点云过滤、平滑裁剪与多边形网格化，一键导出水密 STL 模型。</p>
+                    <div class="sdk-feat-item">
+                        <div class="sdk-feat-ico"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+                        <div>
+                            <h4>安装包自带 · 自动寻址免繁琐配置</h4>
+                            <p>安装 MSscan3D 主程序后，SDK 自动部署到 <code>{安装目录}\SDK\</code>，内置智能父目录定位机制，无需手动拷贝数百兆底层库。</p>
+                        </div>
+                    </div>
+                    <div class="sdk-feat-item">
+                        <div class="sdk-feat-ico"><i class="fa-solid fa-code-branch"></i></div>
+                        <div>
+                            <h4>全主流工业语言开箱即调</h4>
+                            <p>标准 C 导出规范天然跨语言兼容，原生提供 <b>Python (ctypes)、C++17、C# (.NET P/Invoke)</b> 完整示范工程，也支持 LabVIEW / Halcon 调用。</p>
+                        </div>
+                    </div>
+                    <div class="sdk-feat-item">
+                        <div class="sdk-feat-ico"><i class="fa-solid fa-book-open"></i></div>
+                        <div>
+                            <h4>配套 19 页图文 PDF 开发手册</h4>
+                            <p>涵盖每个函数参数说明、错误码速查、内存释放规范与完整产线自动扫件实战案例，零经验工程师也能当天交付。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：多语言交互代码窗口 + 一键复制 + 8 大模块函数分类 -->
+                <div class="sdk-code-window">
+                    <div class="sdk-code-top">
+                        <div class="sdk-lang-tabs">
+                            <button type="button" class="sdk-lang-btn active" onclick="switchSdkLang('python', this)">Python (ctypes)</button>
+                            <button type="button" class="sdk-lang-btn" onclick="switchSdkLang('cpp', this)">C++17 原生</button>
+                            <button type="button" class="sdk-lang-btn" onclick="switchSdkLang('csharp', this)">C# P/Invoke</button>
+                        </div>
+                        <button type="button" class="sdk-copy-btn" onclick="copyActiveSdkCode()">
+                            <i class="fa-regular fa-copy"></i> 一键复制代码
+                        </button>
+                    </div>
+
+<pre class="sdk-code-pane active" id="sdk-pane-python"># MSscan3D_SDK v1.1 - Python 10 行代码实现自动扫描并导出 STL
+import ctypes
+
+# 1. 加载安装包自带的标准 C 动态库（自动寻址主程序目录）
+sdk = ctypes.CDLL(r"C:\Program Files\MSscan3D\SDK\bin\MSscan3D_SDK.dll")
+
+# 2. 创建会话并自动连接双目工业相机 + 光机 + 电动转台
+ctx = sdk.ms3d_create()
+sdk.ms3d_connect_cameras(ctx)
+sdk.ms3d_connect_turntable(ctx, b"COM3", 115200)
+
+# 3. 执行 8 步 360° 转台全自动扫描、配准与水密融合
+sdk.ms3d_scan_rotary_auto(ctx, 8, 45.0)
+sdk.ms3d_align_and_merge(ctx, 0)
+
+# 4. 一键导出高精度水密 STL 三维网格并释放资源
+sdk.ms3d_export_mesh(ctx, b"output_dental.stl")
+sdk.ms3d_destroy(ctx)</pre>
+
+<pre class="sdk-code-pane" id="sdk-pane-cpp">// MSscan3D_SDK v1.1 - C++17 原生产线集成极简示例
+#include "MSscan3D_SDK.h"
+#include &lt;iostream&gt;
+
+int main() {
+    // 1. 初始化核心引擎句柄（自动复用安装目录内核与相机授权）
+    ms3d_handle_t ctx = ms3d_create();
+    if (ms3d_connect_cameras(ctx) != MS3D_OK) {
+        std::cerr &lt;&lt; "相机连接失败: " &lt;&lt; ms3d_last_error(ctx) &lt;&lt; std::endl;
+        return -1;
+    }
+
+    // 2. 触发单幅多频相移结构光扫描并获取面片统计
+    ms3d_scan_single(ctx);
+    ms3d_merge_scans(ctx);
+    ms3d_export_mesh(ctx, "part_inspected.stl");
+
+    // 3. 安全释放全部硬件句柄与点云显存
+    ms3d_destroy(ctx);
+    return 0;
+}</pre>
+
+<pre class="sdk-code-pane" id="sdk-pane-csharp">// MSscan3D_SDK v1.1 - C# (.NET / WPF / WinForms) P/Invoke 极速调用
+using System;
+using System.Runtime.InteropServices;
+
+class ScannerClient {
+    const string DLL = "MSscan3D_SDK.dll";
+    [DllImport(DLL)] static extern IntPtr ms3d_create();
+    [DllImport(DLL)] static extern int ms3d_connect_cameras(IntPtr ctx);
+    [DllImport(DLL)] static extern int ms3d_scan_single(IntPtr ctx);
+    [DllImport(DLL)] static extern int ms3d_export_mesh(IntPtr ctx, string path);
+    [DllImport(DLL)] static extern void ms3d_destroy(IntPtr ctx);
+
+    static void Main() {
+        IntPtr ctx = ms3d_create();
+        if (ms3d_connect_cameras(ctx) == 0) {
+            ms3d_scan_single(ctx);
+            ms3d_export_mesh(ctx, "result.stl");
+        }
+        ms3d_destroy(ctx);
+    }
+}</pre>
+
+                    <div class="sdk-pills-footer">
+                        <span class="sdk-api-chip">① 引擎生命周期 (6)</span>
+                        <span class="sdk-api-chip">② 相机与曝光 (11)</span>
+                        <span class="sdk-api-chip">③ 光机条纹 (7)</span>
+                        <span class="sdk-api-chip">④ 转台联动 (6)</span>
+                        <span class="sdk-api-chip">⑤ 标定解算 (8)</span>
+                        <span class="sdk-api-chip">⑥ 扫描与拼接 (9)</span>
+                        <span class="sdk-api-chip">⑦ 网格逆向质检 (8)</span>
+                        <span class="sdk-api-chip">⑧ 授权与导出 (6)</span>
                     </div>
                 </div>
             </div>
@@ -244,8 +459,9 @@
     <section id="video-demo" class="tab-section video-demo-section">
         <div class="container">
             <div class="section-header">
-                <h2>视频放映厅 • <span class="gradient-text">核心演示案例库</span></h2>
-                <p>官方自研算法成果直观展示！B站合集云端智能同步，点击即可即时把玩！</p>
+                <span class="section-kicker"><i class="fa-solid fa-clapperboard"></i> VIDEO SHOWCASE</span>
+                <h2>视频放映厅 • <span class="gold-text">核心演示案例库</span></h2>
+                <p>官方自研算法成果直观展示！B站合集云端智能同步，点击右侧选集即刻播放：</p>
             </div>
             
             <div class="video-gallery-layout">
@@ -260,7 +476,7 @@
                     <!-- 动态看点解说容器，文字描述会根据点击的卡片自动改变 -->
                     <div class="video-player-details" id="video-details-box">
                         <h3 id="detail-title">三维扫描仪硬触发一键自动合拢</h3>
-                        <p id="detail-description">本视频展示了 MSscan3D 系统是如何自动联机工作，通过全球先进 of 自研算法，一键全自动把多次扫描的画面完美融合，拼装成一个分毫不差的高精度 3D 模型的极速过程！</p>
+                        <p id="detail-description">本视频展示了 MSscan3D 系统是如何自动联机工作，通过全球先进的自研算法，一键全自动把多次扫描的画面完美融合，拼装成一个分毫不差的高精度 3D 模型的极速过程！</p>
                         
                         <!-- 下方的关键步骤要点，也会随着 JS 更改 -->
                         <div class="step-highlights-list" id="detail-steps">
@@ -292,10 +508,11 @@
     <!-- ==================== 分类板块 3：3D样件库 (3D Preview Section) ==================== -->
     <section id="preview3d" class="tab-section">
         <div class="container">
-            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
-                <h2>三维扫描样件展示中心</h2>
-                <p style="color: var(--text-muted); font-size: 14.5px; max-width: 800px; margin: 0 auto; line-height: 1.6;">
-                    展示数据均为直接扫描导出的原始网格，无任何人工修模美颜。点击下方卡片即刻在 3D 悬浮窗口 360° 超清旋转把玩。
+            <div class="section-header" style="text-align: center; margin-bottom: 42px;">
+                <span class="section-kicker"><i class="fa-solid fa-cubes"></i> 18 REAL 3D SAMPLES</span>
+                <h2>三维扫描样件展示中心 • <span class="gold-text">360° 网页真机把玩</span></h2>
+                <p>
+                    全部 18 款样件均为直接扫描导出的原始网格，无任何人工修模美颜。点击任意卡片即刻拉起全屏 3D 视窗 360° 超清旋转检视。
                 </p>
             </div>
 <!-- ==================== 新增：17大真实高稠密双目原始扫描 STL 数据库 ==================== -->
@@ -758,9 +975,17 @@
                         </button>
                     </div>
                 </div>
+                <!-- 18 款样件折叠/展开控制栏：默认展示整齐的 2 排共 8 款（适配 4 列网格无空洞），点击一键展开全部 18 款 -->
+                <div class="stl-expand-bar">
+                    <button type="button" id="btn-toggle-all-stl" class="btn-expand-stl" onclick="toggleAllStlCards()">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span id="btn-toggle-all-stl-text">展开全部 18 款真实 3D 扫描样件（当前展示精选 8 款）</span>
+                        <i class="fa-solid fa-chevron-down" id="btn-toggle-all-stl-icon"></i>
+                    </button>
+                </div>
             </div>
-        </div> <!-- 闭合第 215 行的 <div class="container">，防止结构崩塌 -->
-    </section> <!-- 闭合第 214 行的 <section id="preview3d">，防止板块嵌套导致空白一片黑 -->
+        </div> <!-- 闭合 <div class="container"> -->
+    </section> <!-- 闭合 <section id="preview3d"> -->
 <!-- ==================== 分类板块 4：使用教程 (Tutorial Section) ==================== -->
     <section id="tutorial" class="tab-section" style="position: relative;">
         <!-- 🔑 VIP 订单号激活解锁遮罩 -->
@@ -887,28 +1112,32 @@
     <section id="download" class="tab-section">
         <div class="container">
             <div class="section-header">
-                <h2>永久免费下载 • <span class="gradient-text">软件极速安装包</span></h2>
-                <p>所有程序均存放在 GitHub 官方 Releases 极速托管服务器中，拒绝套路，一键直达</p>
+                <span class="section-kicker"><i class="fa-solid fa-cloud-arrow-down"></i> DOWNLOAD &amp; DOCUMENTATION</span>
+                <h2>免费下载中心 • <span class="gold-text">安装包与 19 页完整手册</span></h2>
+                <p>纯 C++17 / Qt6 旗舰安装包一次打包主程序、海康/迈德相机驱动与标准 C-SDK v1.1，安装即用无需额外配置运行库</p>
             </div>
             
             <div class="download-container-new">
                 <!-- 左侧核心下载：主程序大卡片 -->
                 <div class="download-main-card">
                     <div>
-                        <div class="dl-badge"><i class="fa-solid fa-star"></i> 官方推荐</div>
+                        <div class="dl-badge"><i class="fa-solid fa-crown"></i> v1.1.0.0 旗舰新版</div>
                         <div class="dl-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                        <h3>MSscan3D 主程序安装包</h3>
-                        <p class="dl-ver">最新稳定版：v3.3.22.12</p>
+                        <h3>MSscan3D 旗舰全能安装包</h3>
+                        <p class="dl-ver">最新版本：v1.1.0.0（纯 C++17 / 免 .NET • 约 861 MB）</p>
                         <p class="dl-count" id="download-count-label" style="font-size: 13px; color: var(--color-emerald); font-weight: 700; margin-top: 6px; display: flex; align-items: center; gap: 6px;">
                             <i class="fa-solid fa-cloud-arrow-down"></i> 已累计安全下载 280+ 次
                         </p>
                         <p class="dl-desc">
-                            包含 MSscan3D 扫描系统主程序、旋转台插件以及高精度测试样本。一键式傻瓜安装，支持 Windows 10/11 64位系统。
+                            完整集成 MSscan3D C++17 主程序、手机局域网免 App 遥控、逆向 CAD 工作台、旋转台通信、海康/迈德驱动以及 <b>MSscan3D_SDK v1.1（61 项 C 接口）</b>，支持 Windows 10/11 64 位系统。
                         </p>
                     </div>
-                    <a href="https://github.com/ouyangxing3623301986/MSscan3D/releases/download/v3.3/MSscan3D-Setup.exe" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                    <a href="https://github.com/ouyangxing3623301986/MSscan3D/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
                         <span class="btn-icon"><i class="fa-solid fa-cloud-arrow-down"></i></span>
-                        <span class="btn-text">立即免费下载 (1.06GB)<small>托管于 GitHub 官方高速 Releases</small></span>
+                        <span class="btn-text">前往 GitHub Releases 免费下载<small>官方高速托管 • 支持断点续传</small></span>
+                    </a>
+                    <a href="assets/docs/MSscan3D_使用与开发完全手册_v1.1.pdf" target="_blank" rel="noopener noreferrer" class="dl-pdf-btn">
+                        <i class="fa-solid fa-file-pdf"></i> 下载 / 在线阅读 19 页图文 PDF 完全手册 (6.9MB)
                     </a>
                 </div>
 
@@ -919,24 +1148,24 @@
                     <div class="guide-item">
                         <div class="guide-item-icon"><i class="fa-solid fa-camera"></i></div>
                         <div class="guide-item-text">
-                            <h4>📷 海康威视相机驱动 (MVS) — 完美集成</h4>
-                            <p><b>无需去官网寻找驱动！</b>本软件已完美集成了海康相机驱动，双击安装软件大包即可自动安装适配相机驱动，插上即可完美识别。</p>
+                            <h4>📷 海康威视 (MVS) &amp; 迈德威视双相机驱动内置</h4>
+                            <p><b>无需四处找驱动！</b>安装包已集成海康与迈德工业相机原生底层驱动，安装后插上双目相机即可自动识别联机。</p>
                         </div>
                     </div>
                     
                     <div class="guide-item">
-                        <div class="guide-item-icon"><i class="fa-solid fa-video"></i></div>
+                        <div class="guide-item-icon"><i class="fa-solid fa-code"></i></div>
                         <div class="guide-item-text">
-                            <h4>📹 迈德威视相机驱动 — 完美集成</h4>
-                            <p><b>无需去官网寻找驱动！</b>迈德威视控制平台的相机底层驱动同样已集成于本安装包内，小白也能无痛上手，即插即用。</p>
+                            <h4>🧩 标准 C-SDK v1.1（61 函数）同包自带</h4>
+                            <p>安装完成后自动部署到 <code>{安装目录}\SDK\</code>，附带 C/C++ 头文件、Python / C# 示例代码，开箱即可集成至产线。</p>
                         </div>
                     </div>
                     
                     <div class="guide-item">
-                        <div class="guide-item-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="guide-item-icon"><i class="fa-solid fa-book-open"></i></div>
                         <div class="guide-item-text">
-                            <h4>✨ 光栅条纹与 ini 配置文件</h4>
-                            <p>15 张混合光栅编码条纹 BMP 图像及标定配置 ini，已<b>完美内置于软件安装目录下</b>！安装完主程序后，即可直接在安装目录下找到，绝不繁琐！</p>
+                            <h4>✨ 光栅条纹配置 + 在线/PDF 双手册</h4>
+                            <p>15 张混合相移条纹与标定 ini 已内置安装目录；除 19 页 PDF 完全手册外，还可随时查阅 <a href="manual.html" target="_blank" rel="noopener noreferrer" style="color: #ffd859; text-decoration: underline;">在线网页版手册 (manual.html)</a>。</p>
                         </div>
                     </div>
                 </div>
@@ -945,21 +1174,42 @@
             <!-- ==================== 新增：MSscan3D 软件历史版本更新日志 ==================== -->
             <div class="changelog-section">
                 <div class="section-header" style="margin-bottom: 25px;">
-                    <h3 style="font-size: 18px; font-weight: 700; text-align: center;"><i class="fa-solid fa-clock-rotate-left"></i> 软件更新历程 • <span class="gradient-text">不断进化的自研系统</span></h3>
+                    <h3 style="font-size: 18px; font-weight: 700; text-align: center;"><i class="fa-solid fa-clock-rotate-left"></i> 软件更新历程 • <span class="gold-text">不断进化的自研系统</span></h3>
                     <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 6px;">我们始终紧跟工业现场反馈，持续迭代核心算法与相机驱动，只为带来更佳体验：</p>
                 </div>
                 
                 <div class="changelog-container">
-                    <!-- v3.3.22.12 -->
+                    <!-- v1.1.0.0（全新 C++17 旗舰重构版） -->
                     <div class="changelog-card active">
                         <div class="changelog-header" onclick="toggleChangelog(this)">
                             <div class="changelog-title-info">
-                                <span class="changelog-ver"><i class="fa-solid fa-code-commit"></i> v3.3.22.12 (当前稳定版)</span>
+                                <span class="changelog-ver"><i class="fa-solid fa-crown"></i> v1.1.0.0 (纯 C++17 / Qt6 旗舰新版)</span>
+                                <span class="changelog-date">2026-12-14</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down changelog-icon"></i>
+                        </div>
+                        <div class="changelog-content" style="max-height: 900px;">
+                            <div class="changelog-body">
+                                <ul>
+                                    <li><b>纯 C++17 / Qt6 彻底重构：</b>全面告别 .NET 运行库依赖，安装包精简至 861MB，启动更快、内存更稳，支持曜石黑与明亮浅色双皮肤实时切换。</li>
+                                    <li><b>独家手机局域网免 App 遥控：</b>微信/浏览器扫码即可把手机变成无线扫描与标定快捷键面板，实时预览双目画面、触发扫描与查看脚本日志。</li>
+                                    <li><b>标准 C-SDK v1.1 全量打包：</b>开放 61 项标准 C 接口，支持 Python / C++ / C# 二次开发并自动寻址主程序核心目录，附赠 19 页图文 PDF 完全手册。</li>
+                                    <li><b>逆向 CAD 与 3-2-1 坐标找正：</b>内置平面/圆柱/球面自动拟合、GOM 同款 3-2-1 方向找正、可视化卡片流脚本画板及 Ed25519 V2 工业相机硬件离线加密狗授权。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- v3.3.22.12 -->
+                    <div class="changelog-card">
+                        <div class="changelog-header" onclick="toggleChangelog(this)">
+                            <div class="changelog-title-info">
+                                <span class="changelog-ver"><i class="fa-solid fa-code-commit"></i> v3.3.22.12 (经典 C# 历史版本)</span>
                                 <span class="changelog-date">2026-05-27</span>
                             </div>
                             <i class="fa-solid fa-chevron-down changelog-icon"></i>
                         </div>
-                        <div class="changelog-content" style="max-height: 800px;">
+                        <div class="changelog-content">
                             <div class="changelog-body">
                                 <ul>
                                     <li><b>相机兼容性提升：</b>修复了海康威视（MVS）工业相机在部分 Windows 11 最新补丁系统上的偶发性初始化白屏问题，提升启动稳定性。</li>
@@ -1349,7 +1599,7 @@
                             </div>
                         </div>
                         <div class="support-tips">
-                            <p><b>提示：</b>淘宝购买的用户，请直接在旺旺上联系我，我会拉您进高精度三维扫描 VIP 技术交流群，获取最新的开发补丁 and 免费 3D 扫描数据源！</p>
+                            <p><b>提示：</b>淘宝购买的用户，请直接在旺旺上联系我，我会拉您进高精度三维扫描 VIP 技术交流群，获取最新的开发补丁和免费 3D 扫描数据源！</p>
                         </div>
                     </div>
                 </div>
@@ -1437,9 +1687,10 @@
             <div class="footer-right">
                 <div class="footer-links">
                     <h4>友情链接</h4>
+                    <a href="assets/docs/MSscan3D_使用与开发完全手册_v1.1.pdf" target="_blank" rel="noopener noreferrer">19 页 PDF 完全手册</a>
                     <a href="manual.html" target="_blank" rel="noopener noreferrer">在线使用手册</a>
+                    <a href="1200C_spec.html" target="_blank" rel="noopener noreferrer">1200C 硬件规格书</a>
                     <a href="https://github.com/ouyangxing3623301986/MSscan3D" target="_blank" rel="noopener noreferrer">GitHub 项目</a>
-                    <a href="https://github.com/ouyangxing3623301986/MSscan3D/releases" target="_blank" rel="noopener noreferrer">软件下载</a>
                     <a href="https://item.taobao.com/item.htm?id=985724183171" target="_blank" rel="noopener noreferrer">淘宝官方</a>
                 </div>
                 <div class="footer-links">
@@ -1574,35 +1825,26 @@
         };
 
         document.addEventListener("DOMContentLoaded", function() {
-            // 获取所有的导航链接和所有的分类板块
+            // =========================================================================
+            // 1. 现代旗舰长页平滑滚动导航 + 顶栏自动高亮（ScrollSpy）
+            // 取代旧版把所有页面用 display:none 藏起来的“空荡荡切换”模式
+            // =========================================================================
             const navLinks = document.querySelectorAll('.nav-menu a.nav-link');
-            const sections = document.querySelectorAll('.tab-section');
-            const heroActionBtn = document.querySelector('.nav-action-btn');
+            const scrollTargets = Array.from(navLinks)
+                .map(a => a.getAttribute('href'))
+                .filter(href => href && href.startsWith('#'))
+                .map(id => document.querySelector(id))
+                .filter(Boolean);
 
-            // 选项卡无缝淡入淡出切换函数
-            function switchTab(targetId, updateHash = true) {
+            // 平滑滚动到目标板块，并同步更新顶栏金色激活态
+            function smoothScrollToSection(targetId, updateHash = true) {
                 const targetSection = document.querySelector(targetId);
                 if (!targetSection) return;
-
-                sections.forEach(sec => {
-                    sec.classList.remove('active');
-                    sec.style.display = 'none';
-                });
-
-                targetSection.style.display = 'block';
-                
-                setTimeout(() => {
-                    targetSection.classList.add('active');
-                }, 20);
-
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                const offsetTop = targetSection.getBoundingClientRect().top + window.scrollY - 86;
+                window.scrollTo({ top: Math.max(0, offsetTop), behavior: 'smooth' });
 
                 navLinks.forEach(link => {
-                    if (link.getAttribute('href') === targetId) {
-                        link.classList.add('active');
-                    } else {
-                        link.classList.remove('active');
-                    }
+                    link.classList.toggle('active', link.getAttribute('href') === targetId);
                 });
 
                 if (updateHash && window.history && window.history.pushState && window.location.hash !== targetId) {
@@ -1610,23 +1852,187 @@
                 }
             }
 
-            navLinks.forEach(link => {
+            // 监听顶栏锚点与 Hero 主按钮点击
+            document.querySelectorAll('.nav-menu a.nav-link[href^="#"], .nav-action-btn[href^="#"]').forEach(link => {
                 link.addEventListener('click', function(e) {
-                    if(this.getAttribute('href').startsWith('#')) {
-                        e.preventDefault();
-                        const targetId = this.getAttribute('href');
-                        switchTab(targetId);
-                    }
+                    e.preventDefault();
+                    smoothScrollToSection(this.getAttribute('href'), true);
                 });
             });
 
-            if (heroActionBtn) {
-                heroActionBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    switchTab(targetId);
+            // 滚动时根据当前浏览位置自动点亮对应的顶栏胶囊按钮
+            function updateActiveNavOnScroll() {
+                const probeY = window.scrollY + 180;
+                let currentId = '#home';
+                for (const sec of scrollTargets) {
+                    if (sec.offsetTop <= probeY) {
+                        currentId = '#' + sec.id;
+                    }
+                }
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        link.classList.toggle('active', href === currentId);
+                    }
                 });
             }
+            window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
+            updateActiveNavOnScroll();
+
+            // =========================================================================
+            // 2. v1.1.0.0 旗舰互动组件集：双皮肤滑块、牙模 5 步展台、Bento 切图、SDK、灯箱、3D 折叠
+            // =========================================================================
+
+            // 2.1 Bento 卡片内小页签切换图片
+            window.switchBentoImg = function(btn, imgId, newSrc, newAlt) {
+                const bar = btn.parentElement;
+                bar.querySelectorAll('.bento-mini-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const img = document.getElementById(imgId);
+                if (img) {
+                    img.src = newSrc;
+                    img.alt = newAlt;
+                }
+            };
+
+            // 2.2 曜石黑 / 明亮浅色双皮肤拖拽滑块（支持电脑鼠标 + 手机触控，clip-path 像素零错位）
+            (function initThemeCompareSlider() {
+                const stage = document.getElementById('theme-compare-stage');
+                const topImg = document.getElementById('theme-compare-top');
+                const divider = document.getElementById('theme-compare-divider');
+                const handle = document.getElementById('theme-compare-handle');
+                if (!stage || !topImg || !divider || !handle) return;
+
+                let dragging = false;
+                function setSplitByClientX(clientX) {
+                    const rect = stage.getBoundingClientRect();
+                    if (rect.width <= 0) return;
+                    let pct = ((clientX - rect.left) / rect.width) * 100;
+                    pct = Math.max(4, Math.min(96, pct));
+                    const rightInset = (100 - pct).toFixed(2) + '%';
+                    topImg.style.clipPath = `inset(0 ${rightInset} 0 0)`;
+                    topImg.style.webkitClipPath = `inset(0 ${rightInset} 0 0)`;
+                    divider.style.left = pct.toFixed(2) + '%';
+                    handle.style.left = pct.toFixed(2) + '%';
+                }
+
+                stage.addEventListener('pointerdown', function(e) {
+                    dragging = true;
+                    stage.setPointerCapture(e.pointerId);
+                    setSplitByClientX(e.clientX);
+                });
+                stage.addEventListener('pointermove', function(e) {
+                    if (!dragging) return;
+                    setSplitByClientX(e.clientX);
+                });
+                stage.addEventListener('pointerup', function() { dragging = false; });
+                stage.addEventListener('pointercancel', function() { dragging = false; });
+            })();
+
+            // 2.3 实机牙模 5 步全流程切换器
+            const dentalWorkflowData = [
+                {
+                    img: 'assets/images/v11/02_calib_workbench.webp',
+                    title: 'Step 01 · 双目微米级标定工作台（实测重投影精度 9.47 μm）'
+                },
+                {
+                    img: 'assets/images/v11/04_dental_fringe_dual.webp',
+                    title: 'Step 02 · 500 万双目结构光相移条纹同步采集（单幅仅需 3.58 秒）'
+                },
+                {
+                    img: 'assets/images/v11/05_dental_rotary_8views.webp',
+                    title: 'Step 03 · 8 步自动转台 360° 无死角连扫与背景自动剔除'
+                },
+                {
+                    img: 'assets/images/v11/07_dental_final_dark.webp',
+                    title: 'Step 04 · 全局 ICP 对齐与 1,773,979 面水密网格融合（RMS 13.4 μm）'
+                },
+                {
+                    img: 'assets/images/v11/09_dental_deviation.webp',
+                    title: 'Step 05 · 3D 体偏差色谱精密质检（平均几何偏差 9.8 μm）'
+                }
+            ];
+            window.switchWorkflowStep = function(idx, btnEl) {
+                const item = dentalWorkflowData[idx];
+                if (!item) return;
+                document.querySelectorAll('.wf-step-btn').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+                const img = document.getElementById('wf-main-img');
+                const cap = document.getElementById('wf-cap-title');
+                if (img) {
+                    img.src = item.img;
+                    img.alt = item.title;
+                }
+                if (cap) cap.textContent = item.title;
+            };
+
+            // 2.4 C-SDK v1.1 多语言代码标签切换 + 一键复制
+            window.switchSdkLang = function(langKey, btnEl) {
+                document.querySelectorAll('.sdk-lang-btn').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+                document.querySelectorAll('.sdk-code-pane').forEach(p => p.classList.remove('active'));
+                const targetPane = document.getElementById('sdk-pane-' + langKey);
+                if (targetPane) targetPane.classList.add('active');
+            };
+            window.copyActiveSdkCode = function() {
+                const activePane = document.querySelector('.sdk-code-pane.active');
+                if (!activePane) return;
+                navigator.clipboard.writeText(activePane.textContent).then(() => {
+                    window.showToastNotification('已复制 MSscan3D_SDK v1.1 示例代码到剪贴板！');
+                }).catch(() => {
+                    window.showToastNotification('请手动选中代码框内容进行复制。');
+                });
+            };
+
+            // 2.5 3D 样件库默认精简显示前 8 款（完美对齐 4 列 × 2 排无空洞），点击一键展开/收起全部 18 款
+            const allStlCardsForCollapse = document.querySelectorAll('#preview3d .stl-grid .stl-card');
+            let stlExpanded = false;
+            function applyStlCollapseState() {
+                allStlCardsForCollapse.forEach((card, idx) => {
+                    if (!stlExpanded && idx >= 8) {
+                        card.classList.add('stl-extra-hidden');
+                    } else {
+                        card.classList.remove('stl-extra-hidden');
+                    }
+                });
+                const txt = document.getElementById('btn-toggle-all-stl-text');
+                const ico = document.getElementById('btn-toggle-all-stl-icon');
+                if (txt) {
+                    txt.textContent = stlExpanded
+                        ? '收起部分样件（仅保留精选前 8 款）'
+                        : `展开全部 ${allStlCardsForCollapse.length} 款真实 3D 扫描样件（当前展示精选 8 款）`;
+                }
+                if (ico) {
+                    ico.className = stlExpanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+                }
+            }
+            window.toggleAllStlCards = function() {
+                stlExpanded = !stlExpanded;
+                applyStlCollapseState();
+            };
+            applyStlCollapseState();
+
+            // 2.6 高清原图灯箱查看器（点击任意实拍大图全屏检视，点击空白或按 ESC 关闭）
+            window.openV11Lightbox = function(src, caption) {
+                const box = document.getElementById('v11-lightbox');
+                const img = document.getElementById('v11-lightbox-img');
+                const cap = document.getElementById('v11-lightbox-cap');
+                if (!box || !img) return;
+                img.src = src;
+                img.alt = caption || 'MSscan3D 高清实拍大图';
+                if (cap) cap.textContent = caption || '点击任意空白处或按 ESC 退出高清预览';
+                box.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            };
+            window.closeV11Lightbox = function() {
+                const box = document.getElementById('v11-lightbox');
+                if (!box) return;
+                box.classList.remove('open');
+                document.body.style.overflow = '';
+            };
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') window.closeV11Lightbox();
+            });
 
             // =========================================================================
             // 👑 沉浸式 3D 超级巨幕弹窗控制器 (VIP 3D Immersive Fullscreen Controller) 👑
@@ -1937,177 +2343,6 @@
                     });
             })();
 
-            // ==================== PPT 软件介绍幻灯片放映厅交互逻辑 ====================
-            const pptSlides = [
-                {
-                    image: "assets/images/scanner_hardware.png",
-                    title: "欢迎界面 • 开启高精三维视界",
-                    desc: "自研欢迎界面，系统全自动检测连接的双目相机与投影仪，通电即插即用，小白也能秒上手！",
-                    status: "系统就绪 • 欢迎使用桌面式高精度扫描仪系统",
-                    bullets: [
-                        "电动旋转台微步自适应连接",
-                        "传感器横梁稳定配合机制",
-                        "极其简约，全自动连接即插即用"
-                    ]
-                },
-                {
-                    image: "assets/images/software_interface.png",
-                    title: "主控面板 • 扫描后期处理一气呵成",
-                    desc: "整合“标定、扫描、后期处理、测量分析”四大功能，左侧为实时渲染网格视窗，布局极其科学！",
-                    status: "系统运行 • MSScan3D 主控制面板就绪",
-                    bullets: [
-                        "一站式无缝流程，免去多个软件来回导出导入的麻烦",
-                        "极速三维渲染引擎，数百万点云旋转拖拽极度顺滑",
-                        "布局符合人体工程学，常用功能一目了然"
-                    ]
-                },
-                {
-                    image: "assets/images/scan_process.png",
-                    title: "双目标定 • 5微米精度的物理根基",
-                    desc: "使用精密标定板进行标定，全自动解算镜头微米级畸变与内外参数矩阵，误差锁定在 5 微米级！",
-                    status: "相机设置 • 海康双目工业相机视窗 1080P 高清标定中...",
-                    bullets: [
-                        "改进型高精度标定算法，畸变消退率高达 99.8%",
-                        "相机底层 SDK 接口完美对接，数据传输稳定零丢包",
-                        "自适应提取标定板中心点，小白也能一键标定成功"
-                    ]
-                },
-                {
-                    image: "assets/images/case_gallery.png",
-                    title: "高密网格 • 完美还原复杂工业部件",
-                    desc: "真实电钻外壳扫描，包含超过 410 万个精密多边形面片。各种防滑纹路和螺纹孔细节分毫不差！",
-                    status: "扫描项目 • 锂电钻外壳扫描完成，正在显示实体渲染模型...",
-                    bullets: [
-                        "单次扫描生成百万级极细微三维网格",
-                        "算法自动过滤点云噪点，模型网格表面平滑自然",
-                        "硬触发高曝光宽容度，支持高难度黑色高反光工件"
-                    ]
-                },
-                {
-                    image: "assets/images/auto_hole_filling.png",
-                    title: "智能补洞 • 全自动水密模型重建",
-                    desc: "独创几何曲率补洞算法，自动拟合空洞边缘走向，一键填补遮挡死角生成完美的 3D 打印水密模型！",
-                    status: "网格编辑 • 正在执行自动补洞算法，高亮标示漏洞边缘...",
-                    bullets: [
-                        "曲率与切线方向自适应平滑填充技术",
-                        "一键快速修补，无需懂任何复杂的 3D 建模修模",
-                        "自动追踪三维网格破洞边缘并高亮"
-                    ]
-                },
-                {
-                    image: "assets/images/clipping_plane.png",
-                    title: "平面剖切 • 自动滤除背景噪点",
-                    desc: "自动拟合转台表面的空间平面方程，一键自动剖切并剥离背景噪点，节省买家 80% 点云清理时间！",
-                    status: "切面设置 • 剖切平面已拟合完毕，一键智能剥离背景台面...",
-                    bullets: [
-                        "自动最小二乘法精确拟合旋转台底面空间参数",
-                        "空间剖切面可视化，剖切范围一目了然",
-                        "一键自动剥离，完美只保留工件主体数据"
-                    ]
-                },
-                {
-                    image: "assets/images/coordinate_align.png",
-                    title: "坐标校准 • 完美对齐 CAD 原点",
-                    desc: "经典三点贴地（3-Point Fit）与绕轴对齐功能，几秒钟即可让工件姿态重合到标准三维 CAD 坐标系！",
-                    status: "方向调整 • 正在调整工件三维坐标轴，三点贴地对齐中...",
-                    bullets: [
-                        "极速完成“三点贴地”基准姿态找正",
-                        "空间六自由度微米级平移与角度参数调整",
-                        "无缝对接 Solidworks、ProE 等工业设计软件"
-                    ]
-                },
-                {
-                    image: "assets/images/deviation_analysis.png",
-                    title: "偏差分析 • 工业级 CAV 偏差比对",
-                    desc: "扫描网格与标准原始 CAD 比对，自动渲染色谱公差带：绿色合格，红色偏胖，蓝色偏瘦，公差一目了然！",
-                    status: "检测分析 • 3D 偏差色谱渲染图（Color Map Deviation）分析就绪",
-                    bullets: [
-                        "扫描多边形与标准 3D 数模偏差比对（CAV 质检报告）",
-                        "全彩色色谱直观体现偏差分布，快速标注超公差位置",
-                        "微米级高精偏差数据泡泡标注，质检分析得心应手"
-                    ]
-                }
-            ];
-
-            let currentPptIndex = 0;
-
-            window.renderPptDots = function() {
-                const dotsContainer = document.getElementById("ppt-dots-container");
-                if (!dotsContainer) return;
-                dotsContainer.innerHTML = "";
-                pptSlides.forEach((_, idx) => {
-                    const dot = document.createElement("span");
-                    dot.className = `ppt-dot${idx === currentPptIndex ? " active" : ""}`;
-                    dot.onclick = () => goToSlide(idx);
-                    dotsContainer.appendChild(dot);
-                });
-            }
-
-            window.updatePptSlide = function() {
-                const slide = pptSlides[currentPptIndex];
-                const imgEl = document.getElementById("ppt-main-image");
-                const titleEl = document.getElementById("ppt-slide-title");
-                const descEl = document.getElementById("ppt-slide-desc");
-                const bulletsEl = document.getElementById("ppt-bullet-list");
-                const badgeEl = document.getElementById("ppt-page-badge");
-                const statusEl = document.getElementById("ppt-status-text");
-                
-                // 加个过渡淡出动画
-                const layoutEl = document.querySelector(".ppt-presentation-layout");
-                if (layoutEl) {
-                    layoutEl.style.opacity = 0.5;
-                    layoutEl.style.transform = "scale(0.995)";
-                }
-                
-                setTimeout(() => {
-                    if (imgEl) imgEl.src = slide.image;
-                    if (titleEl) titleEl.textContent = slide.title;
-                    if (descEl) descEl.textContent = slide.desc;
-                    if (badgeEl) badgeEl.textContent = `SLIDE ${String(currentPptIndex + 1).padStart(2, '0')} / ${String(pptSlides.length).padStart(2, '0')}`;
-                    if (statusEl) statusEl.textContent = slide.status;
-                    
-                    if (bulletsEl) {
-                        bulletsEl.innerHTML = "";
-                        slide.bullets.forEach(bullet => {
-                            const li = document.createElement("li");
-                            li.textContent = bullet;
-                            bulletsEl.appendChild(li);
-                        });
-                    }
-                    
-                    renderPptDots();
-                    
-                    if (layoutEl) {
-                        layoutEl.style.opacity = 1;
-                        layoutEl.style.transform = "scale(1)";
-                    }
-                }, 150);
-            }
-
-            window.nextSlide = function() {
-                currentPptIndex = (currentPptIndex + 1) % pptSlides.length;
-                updatePptSlide();
-            }
-
-            window.prevSlide = function() {
-                currentPptIndex = (currentPptIndex - 1 + pptSlides.length) % pptSlides.length;
-                updatePptSlide();
-            }
-
-            window.goToSlide = function(index) {
-                currentPptIndex = index;
-                updatePptSlide();
-            }
-
-            // 自动为 layout 加上 transition 并初始化
-            setTimeout(() => {
-                const layoutEl = document.querySelector(".ppt-presentation-layout");
-                if (layoutEl) {
-                    layoutEl.style.transition = "opacity 0.25s ease, transform 0.25s ease";
-                }
-                renderPptDots();
-            }, 100);
-
             // 手机端折叠导航栏展开脚本
             const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
             const navMenu = document.querySelector('.nav-menu');
@@ -2123,13 +2358,15 @@
                 });
             }
 
+            // 支持地址栏携带 #锚点 时自动平滑定位（例如直接分享 #download 或 #preview3d）
             window.addEventListener('popstate', function() {
-                const targetId = window.location.hash || '#home';
-                switchTab(targetId, false);
+                if (window.location.hash) {
+                    smoothScrollToSection(window.location.hash, false);
+                }
             });
-
-            const initialTarget = window.location.hash && document.querySelector(window.location.hash) ? window.location.hash : '#home';
-            switchTab(initialTarget, false);
+            if (window.location.hash && window.location.hash !== '#home' && document.querySelector(window.location.hash)) {
+                setTimeout(() => smoothScrollToSection(window.location.hash, false), 150);
+            }
         });
     </script>
 
@@ -2568,5 +2805,11 @@
         })();
 
 </script>
+<!-- ==================== v1.1 高清大图灯箱预览弹窗 ==================== -->
+<div id="v11-lightbox" class="v11-lightbox" onclick="closeV11Lightbox()">
+    <img id="v11-lightbox-img" src="" alt="MSscan3D 高清实拍大图">
+    <div id="v11-lightbox-cap" class="v11-lightbox-cap">点击任意空白处或按 ESC 退出高清预览</div>
+</div>
+
 </body>
 </html>
