@@ -898,17 +898,21 @@
                         <div class="dl-badge"><i class="fa-solid fa-star"></i> 官方推荐</div>
                         <div class="dl-icon"><i class="fa-solid fa-laptop-code"></i></div>
                         <h3>MSscan3D 主程序安装包</h3>
-                        <p class="dl-ver">最新稳定版：v3.3.22.12</p>
+                        <p class="dl-ver">Latest Release: v1.1.0.0 (Pure C++17 / Zero .NET • 862MB)</p>
                         <p class="dl-count" id="download-count-label" style="font-size: 13px; color: var(--color-emerald); font-weight: 700; margin-top: 6px; display: flex; align-items: center; gap: 6px;">
                             <i class="fa-solid fa-cloud-arrow-down"></i> 280+ safe downloads accumulated
                         </p>
                         <p class="dl-desc">
-                            Includes MSscan3D scanning system, motorized rotary stage plugin, and high-precision sample datasets. 1-click setup, compatible with Windows 10/11 64-bit.
+                            Pure C++17 / Qt6 flagship release including multi-scanner concurrent preview, Mesh Doctor, real-time live scan, mobile LAN remote, reverse CAD, Hikvision/MindVision/Do3think drivers and <b>MSscan3D C-SDK v1.1 (61 C APIs)</b> for Windows 10/11 x64.
                         </p>
                     </div>
-                    <a href="https://github.com/ouyangxing3623301986/MSscan3D/releases/download/v3.3/MSscan3D-Setup.exe" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                    <a href="https://github.com/ouyangxing3623301986/MSscan3D/releases/download/v1.1.0.0/MSscan3D_Setup_1.1.0.0.exe" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
                         <span class="btn-icon"><i class="fa-solid fa-cloud-arrow-down"></i></span>
-                        <span class="btn-text">Free Download Now (1.06GB)<small>Hosted on GitHub Official High-Speed Releases</small></span>
+                        <span class="btn-text">Free Download v1.1.0.0 (862MB)<small>Hosted on GitHub Official High-Speed Releases</small></span>
+                    </a>
+                    <a href="https://github.com/ouyangxing3623301986/MSscan3D/releases/download/v1.1.0.0/MSscan3D_SDK_v1.1.zip" target="_blank" rel="noopener noreferrer" class="btn btn-full" style="margin-top: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: #f8fafc;">
+                        <span class="btn-icon"><i class="fa-solid fa-code"></i></span>
+                        <span class="btn-text">Download C-SDK v1.1 Standalone (98MB)<small>C/C++/C#/Python headers, wrappers &amp; samples</small></span>
                     </a>
                 </div>
 
@@ -2505,15 +2509,19 @@
                     if (res.ok) {
                         const releases = await res.json();
                         if (releases && releases.length > 0) {
-                            const assets = releases[0].assets || [];
-                            const setupAsset = assets.find(a => a.name === "MSscan3D-Setup.exe");
-                            if (setupAsset) {
-                                const realCount = setupAsset.download_count || 0;
-                                const totalCount = realCount + 280;
-                                const countLabel = document.getElementById("download-count-label");
-                                if (countLabel) {
-                                    countLabel.innerHTML = `<i class="fa-solid fa-cloud-arrow-down"></i> 已累计安全下载 <b style="font-size: 14px; text-shadow: 0 0 8px rgba(16,185,129,0.3); color: var(--color-emerald);">${totalCount}</b> 次`;
+                            let realCount = 0;
+                            for (const rel of releases) {
+                                const assets = rel.assets || [];
+                                for (const a of assets) {
+                                    if (a.name === "MSscan3D_Setup_1.1.0.0.exe" || a.name === "MSscan3D-Setup.exe") {
+                                        realCount += (a.download_count || 0);
+                                    }
                                 }
+                            }
+                            const totalCount = realCount + 280;
+                            const countLabel = document.getElementById("download-count-label");
+                            if (countLabel) {
+                                countLabel.innerHTML = `<i class="fa-solid fa-cloud-arrow-down"></i> <b style="font-size: 14px; text-shadow: 0 0 8px rgba(16,185,129,0.3); color: var(--color-emerald);">${totalCount}</b> safe downloads accumulated`;
                             }
                         }
                     }
