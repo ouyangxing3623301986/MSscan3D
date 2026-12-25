@@ -551,9 +551,9 @@
             <section id="ch1-1" class="doc-page active">
                 <h1>MSscan3D 官方用户手册</h1>
                 <div class="doc-meta">
-                    <span><i class="fa-solid fa-user"></i> 作者：欧阳兴</span>
-                    <span><i class="fa-solid fa-clock"></i> 更新时间：2026年5月</span>
-                    <span><i class="fa-solid fa-book"></i> 适用版本：v3.3 系列</span>
+                    <span><i class="fa-solid fa-user"></i> 作者：MSscan3D 官方技术支持</span>
+                    <span><i class="fa-solid fa-clock"></i> 更新时间：2026年12月</span>
+                    <span><i class="fa-solid fa-book"></i> 适用版本：v1.1.0.0（纯 C++17 / Qt6 新版）</span>
                 </div>
                 <p>这份手册是给第一次搭建结构光三维扫描仪的用户看的。阅读顺序建议按“安装软件 -> 连接硬件 -> 标定 -> 扫描 -> 对齐 -> 导出”走，不需要先理解所有算法名词。</p>
                 <div class="summary-grid">
@@ -746,7 +746,7 @@
                 </div>
                 <p>每个扫描对象建议单独建一个项目。这样相机参数、转台参数、原始点云、对齐结果和导出文件都能放在同一个目录里，后面好查找。</p>
                 <h2>项目命名建议</h2>
-                <pre><code>D:\MSscan3D_Project\
+                <pre><code>D:\ScanProject\
   2026-05-25_gear_test\
     raw_scans\
     aligned\
@@ -956,7 +956,7 @@ groups = GetAllGroups()
 FineAlign(groups, "Geometry")
 Combine(groups)
 ProcessGroups(groups, "Mesh")
-Export("D:\\MSscan_Out", "stl")
+Export("D:\\ScanOut", "stl")
 SaveProject()</code></pre>
                 <div class="alert-box alert-note">
                     <i class="fa-solid fa-circle-info"></i>

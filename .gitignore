@@ -9,7 +9,34 @@
 *.bin
 *.log
 
-# 排除本地大容量高清视频，防范 2GB 提交导致 GitHub Pages 推送死锁或被拒
+# 排除本地大容量高清视频，防范大文件提交导致 GitHub Pages 推送失败
 assets/videos/
 视频教程/
 *.mp4
+
+# 排除隐私订单、本地运维脚本与内部进度/记忆文件（严禁进入公开仓库）
+orders.json
+orders.txt
+orders_db.csv
+order_manager.py
+optimize_images.py
+PROGRESS.md
+PROJECT_MEMORY.md
+
+# 排除商业报价单、内部方案与含本机路径/个人隐私的 PDF
+*报价单*
+quotation*.html
+Msscan_1200C_FEA_方案说明书.html
+物理光栅*.pdf
+可调式-*.pdf
+
+# 排除本地工具、临时草稿与历史备份
+download_gh.ps1
+gh_cli/
+scratch/
+chinese_lines.txt
+*.bak
+index_backup_*.html
+style_backup_*.css
+index_文案升级前备份.html
+backup_before_*/
