@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 样件巨幕展厅 · MSscan3D</title>
+  <meta name="description" content="MSscan3D 真实高精度三维扫描样件单视窗巨幕展厅：零卡顿零白屏，支持旋转、重置视角、工业打光切换与全屏 360° 细节检验。" />
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("msscan3d_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- 全页仅挂载 1 个巨幕 3D 视窗实例，任何手机和老电脑都丝滑满帧、永不掉上下文白屏 -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js" defer></script>
+</head>
+<body>
+
+  <!-- 全站统一悬浮导航栏（当前激活：3D 样件展厅） -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="主导航">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg>
+        </span>
+        <span>MSscan3D</span>
+        <span class="brand-badge">v1.3.3.11</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html" data-i18n="nav.home">概览</a>
+        <a class="nav-link is-active" href="gallery.html" data-i18n="nav.gallery">3D 样件展厅</a>
+        <a class="nav-link" href="specs.html" data-i18n="nav.specs">硬件与 SDK</a>
+        <a class="nav-link" href="download.html" data-i18n="nav.download">下载与手册</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="切换语言">EN</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换浅色或深色外观" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          <span class="label-dark" data-i18n="nav.themeDark">深色</span>
+          <span class="label-light" data-i18n="nav.themeLight">浅色</span>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="download.html" data-i18n="nav.cta">极速下载器</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="打开导航菜单" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" data-mobile-drawer>
+    <div class="mobile-drawer-list">
+      <a class="mobile-drawer-link" href="index.html" data-i18n="nav.mobileHome">概览首页</a>
+      <a class="mobile-drawer-link is-active" href="gallery.html" data-i18n="nav.mobileGallery">3D 样件展厅</a>
+      <a class="mobile-drawer-link" href="specs.html" data-i18n="nav.mobileSpecs">硬件型号与 C-SDK v1.2</a>
+      <a class="mobile-drawer-link" href="download.html" data-i18n="nav.mobileDownload">下载器与更新日志</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-row">
+          <div class="page-hero-copy">
+            <span class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span data-i18n="gal.eyebrow">10 件实测三维数据 · 单视窗巨幕零卡顿引擎</span>
+            </span>
+            <h1 data-i18n="gal.title">3D 扫描样件巨幕展厅</h1>
+            <p class="lead-text" data-i18n="gal.lead">顶部独享超大 3D 检视舞台，杜绝多视窗抢占显存导致的卡顿白屏；点击下方任意行业样件卡片，毫秒切换 360° 细看曲面。</p>
+          </div>
+
+          <!-- 行业分类一键筛选 -->
+          <div class="pill-tabs" aria-label="样件行业分类">
+            <button class="pill-tab is-active" type="button" data-filter="all" data-i18n="gal.fAll">全部 (10)</button>
+            <button class="pill-tab" type="button" data-filter="industrial" data-i18n="gal.fInd">精密工业</button>
+            <button class="pill-tab" type="button" data-filter="precision" data-i18n="gal.fPre">微特征与医疗</button>
+            <button class="pill-tab" type="button" data-filter="consumer" data-i18n="gal.fCon">消费与文创</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 40px;">
+      <div class="container">
+        <!-- ================================================================
+             顶部巨幕 3D 沉浸主展台（全局仅 1 个 WebGL 上下文，永不掉帧）
+             ================================================================ -->
+        <div class="cinema-stage reveal" id="cinema-stage-box">
+          <div class="cinema-toolbar">
+            <div class="cinema-meta-group">
+              <span class="spec-tag" id="cinema-cat">牙科医疗</span>
+              <strong id="cinema-title" style="font-size: 1.05rem;">精密口腔牙模</strong>
+              <span class="mono-num" id="cinema-size" style="font-size: 0.8rem; color: var(--text-muted);">GLB · 616 KB</span>
+            </div>
+
+            <!-- 专业 3D 展台控制栏 -->
+            <div class="cinema-controls">
+              <button class="viewer-ctrl-btn is-active" type="button" id="btn-toggle-rotate" data-i18n="gal.ctrlRotate">自动旋转</button>
+              <button class="viewer-ctrl-btn" type="button" id="btn-reset-view" data-i18n="gal.ctrlReset">重置视角</button>
+              <button class="viewer-ctrl-btn" type="button" id="btn-toggle-light" data-i18n="gal.ctrlLight">高对比工业光</button>
+              <button class="viewer-ctrl-btn" type="button" id="btn-fullscreen" data-i18n="gal.ctrlFull">全屏检视</button>
+            </div>
+          </div>
+
+          <div class="cinema-viewport">
+            <model-viewer
+              id="cinema-model-viewer"
+              src="assets/models/dental-cast.glb"
+              alt="MSscan3D 巨幕三维扫描样件"
+              camera-controls
+              auto-rotate
+              auto-rotate-delay="1000"
+              shadow-intensity="0.75"
+              exposure="1.0"
+              interaction-prompt="none">
+              <div class="model-loading-slot" slot="poster">正在加载高精度三维网格...</div>
+            </model-viewer>
+            <span class="model-hint" data-i18n="home.s3dHint">左键旋转 · 滚轮缩放 · 右键平移</span>
+          </div>
+
+          <div class="cinema-caption">
+            <p class="body-muted" id="cinema-desc" style="margin: 0;">咬合面与沟壑边缘完整还原，免喷粉直接进入义齿数字化排版与偏差比对。</p>
+            <a class="btn btn-primary btn-sm" href="download.html" data-i18n="nav.cta">极速下载器</a>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             下方 10 件轻量点选样件库（点击任意卡片立即加载至上方巨幕）
+             ================================================================ -->
+        <h2 class="card-title" style="margin-bottom: 18px;" data-i18n="gal.listTitle">点选下方样件，加载至上方巨幕检视</h2>
+
+        <div class="grid-3">
+          <button class="sample-selector-card is-selected reveal" type="button"
+            data-sample-card data-category="precision"
+            data-src="assets/models/dental-cast.glb"
+            data-title="精密口腔牙模" data-title-en="Precision Dental Cast"
+            data-cat-label="牙科医疗" data-cat-en="Dental"
+            data-size="GLB · 616 KB"
+            data-desc="咬合面与沟壑边缘完整还原，免喷粉直接进入义齿数字化排版与偏差比对。"
+            data-desc-en="Captures occlusal fissures and gingival margins cleanly without spray for digital prosthetics and QA.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">01 · 牙科医疗</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">616 KB</span>
+            </div>
+            <h3 class="card-title">精密口腔牙模</h3>
+            <p class="body-muted">咬合面微细纹理完整还原，支持义齿数字化排版。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="industrial"
+            data-src="assets/models/engine-housing.glb"
+            data-title="发动机铸铝外壳" data-title-en="Cast Aluminum Engine Housing"
+            data-cat-label="汽车工业" data-cat-en="Automotive"
+            data-size="GLB · 443 KB"
+            data-desc="复杂深腔加强筋与装配法兰孔位精准重构，适用于逆向抄数与一键 NURBS 拟合。"
+            data-desc-en="Deep structural ribs and flange holes captured cleanly for reverse CAD and one-click NURBS surfacing.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">02 · 汽车工业</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">443 KB</span>
+            </div>
+            <h3 class="card-title">发动机铸铝外壳</h3>
+            <p class="body-muted">深腔加强筋与法兰孔位精准重构，适合逆向抄数。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="precision"
+            data-src="assets/models/cnc-insert.glb"
+            data-title="CNC 硬质合金刀片" data-title-en="CNC Carbide Cutting Insert"
+            data-cat-label="精密刀具" data-cat-en="Precision Tooling"
+            data-size="GLB · 441 KB"
+            data-desc="抗金属高反光 HDR 采集，清晰呈现微小断屑槽几何弧度与刃口轮廓。"
+            data-desc-en="Anti-glare HDR captures reflective chip-breaker geometry and sharp cutting edge profiles.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">03 · 精密刀具</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">441 KB</span>
+            </div>
+            <h3 class="card-title">CNC 硬质合金刀片</h3>
+            <p class="body-muted">抗金属反光采集，清晰还原微小断屑槽与刃口。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="precision"
+            data-src="assets/models/precision-coin.glb"
+            data-title="高精度浮雕硬币" data-title-en="Micro-Relief Precision Coin"
+            data-cat-label="微特征标样" data-cat-en="Micro Metrology"
+            data-size="GLB · 618 KB"
+            data-desc="发丝级微浮雕字迹与压花纹路锐利呈现，直观检验光学极限分辨率。"
+            data-desc-en="Hairline embossed typography and micro-relief surfaces proving 5-micron optical resolution.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">04 · 微特征标样</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">618 KB</span>
+            </div>
+            <h3 class="card-title">高精度浮雕硬币</h3>
+            <p class="body-muted">发丝级浮雕与压花轮廓锐利无涂抹。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="industrial"
+            data-src="assets/models/metal-casting.glb"
+            data-title="重型金属铸造件" data-title-en="Heavy Metal Casting"
+            data-cat-label="铸造质检" data-cat-en="Foundry QA"
+            data-size="GLB · 617 KB"
+            data-desc="快速检测铸件加工余量、缩孔形变与壁厚分布，配合 Scan-to-CAD 大幅缩短质检节拍。"
+            data-desc-en="Rapid machining allowance and deformation inspection with native Scan-to-CAD color deviation.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">05 · 铸造质检</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">617 KB</span>
+            </div>
+            <h3 class="card-title">重型金属铸造件</h3>
+            <p class="body-muted">快速核验加工余量、壁厚分布与铸造变形。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="precision"
+            data-src="assets/models/ram-module.glb"
+            data-title="电子内存条模组" data-title-en="PCB & RAM Module"
+            data-cat-label="3C 电子" data-cat-en="Electronics"
+            data-size="GLB · 637 KB"
+            data-desc="颗粒芯片高度、贴片电容排列与 PCB 板卡平整度一键精准捕获。"
+            data-desc-en="Captures IC package heights, SMD capacitor layout, and PCB warpage flatness accurately.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">06 · 3C 电子</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">637 KB</span>
+            </div>
+            <h3 class="card-title">电子内存条模组</h3>
+            <p class="body-muted">芯片高度、贴片排列与 PCB 平整度精准捕获。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="industrial"
+            data-src="assets/models/car-bumper.glb"
+            data-title="汽车保险杠总成" data-title-en="Automotive Bumper Assembly"
+            data-cat-label="汽配改装" data-cat-en="Auto Parts"
+            data-size="GLB · 446 KB"
+            data-desc="大曲率自由曲面拼接平滑无断层，适合汽车内外饰件改型与包围设计。"
+            data-desc-en="Large freeform curvature stitched seamlessly for exterior body kit and aftermarket tooling.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">07 · 汽配改装</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">446 KB</span>
+            </div>
+            <h3 class="card-title">汽车保险杠总成</h3>
+            <p class="body-muted">大曲率自由曲面平滑无断层，适合改型设计。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="consumer"
+            data-src="assets/models/vacuum-shell.glb"
+            data-title="流线型吸尘器外壳" data-title-en="Ergonomic Vacuum Housing"
+            data-cat-label="家电 ID 设计" data-cat-en="Appliance ID"
+            data-size="GLB · 445 KB"
+            data-desc="完整复刻人体工学曲面与卡扣装配位，直接衔接一键精确曲面加速开模验证。"
+            data-desc-en="Reproduces ergonomic shells and snap-fit bosses cleanly to speed up mold verification.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">08 · 家电 ID</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">445 KB</span>
+            </div>
+            <h3 class="card-title">流线型吸尘器外壳</h3>
+            <p class="body-muted">人体工学曲面与卡扣装配位无损复刻。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="consumer"
+            data-src="assets/models/shoe-sole.glb"
+            data-title="复杂纹路鞋底" data-title-en="Textured Sneaker Outsole"
+            data-cat-label="鞋模制造" data-cat-en="Footwear Molds"
+            data-size="GLB · 445 KB"
+            data-desc="精细底花纹理与侧面折线无死角还原，快速支持鞋模放码与纯四边 NURBS 建模。"
+            data-desc-en="Deep tread patterns and side bevels captured without blind spots for rapid footwear grading.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">09 · 鞋模制造</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">445 KB</span>
+            </div>
+            <h3 class="card-title">复杂纹路鞋底</h3>
+            <p class="body-muted">底花纹理与侧面折线无死角还原，支持鞋模放码。</p>
+          </button>
+
+          <button class="sample-selector-card reveal" type="button"
+            data-sample-card data-category="consumer"
+            data-src="assets/models/seashell.glb"
+            data-title="自然螺旋海螺标本" data-title-en="Natural Spiral Seashell"
+            data-cat-label="文创与科研" data-cat-en="Heritage & Science"
+            data-size="GLB · 442 KB"
+            data-desc="无接触纯光学扫描，完整保存不规则有机螺旋曲面与天然肌理用于数字归档。"
+            data-desc-en="Non-contact optical scanning preserving delicate organic spiral geometry for digital archiving.">
+            <div class="sample-selector-top">
+              <span class="sample-index-badge">10 · 文创科研</span>
+              <span class="mono-num" style="font-size: 0.78rem; color: var(--text-muted);">442 KB</span>
+            </div>
+            <h3 class="card-title">自然螺旋海螺标本</h3>
+            <p class="body-muted">非接触光学扫描，完整保留有机螺旋肌理。</p>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span data-i18n="footer.copy">© 2027 MSscan3D · 模神三维光学系统</span>
+        <div style="display: flex; gap: 18px;">
+          <a href="index.html" data-i18n="nav.home">概览</a>
+          <a href="specs.html" data-i18n="nav.specs">硬件与 SDK</a>
+          <a href="download.html" data-i18n="nav.download">下载与手册</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

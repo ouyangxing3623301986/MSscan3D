@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSscan3D v1.3.3.11 · 工业级高精度三维扫描与逆向系统</title>
+  <meta name="description" content="MSscan3D v1.3.3.11 纯 C++17 / Qt6 + 自研原生 3D 引擎工业级三维扫描系统：微米级重建、一键 NURBS 精确曲面、Scan-to-CAD 质检、367KB 二合一极速下载器与开放 C-SDK v1.2。" />
+
+  <!-- 防闪烁小脚本：渲染前同步读取已保存的主题与语言，跨页零闪烁 -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("msscan3d_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- 分层样式表：总控色卡 -> 全局排版 -> 页面骨架 -> 精致零件库 -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- 轻量 3D 样件渲染引擎（异步延迟加载，不拖慢首屏） -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js" defer></script>
+</head>
+<body>
+
+  <!-- ======================================================================
+       顶部悬浮毛玻璃胶囊导航栏（全站 4 页统一复用，含 中/EN 与 明/暗 双切换）
+       ====================================================================== -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="主导航">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg>
+        </span>
+        <span>MSscan3D</span>
+        <span class="brand-badge">v1.3.3.11</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link is-active" href="index.html" data-i18n="nav.home">概览</a>
+        <a class="nav-link" href="gallery.html" data-i18n="nav.gallery">3D 样件展厅</a>
+        <a class="nav-link" href="specs.html" data-i18n="nav.specs">硬件与 SDK</a>
+        <a class="nav-link" href="download.html" data-i18n="nav.download">下载与手册</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- 右上角 中 / EN 双语一键切换 -->
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="切换语言">EN</button>
+
+        <!-- 右上角 浅色 / 深色 一键切换 -->
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换浅色或深色外观" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="label-dark" data-i18n="nav.themeDark">深色</span>
+          <span class="label-light" data-i18n="nav.themeLight">浅色</span>
+        </button>
+
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="download.html" data-i18n="nav.cta">极速下载器</a>
+
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="打开导航菜单" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 手机端悬浮抽屉菜单 -->
+  <div class="mobile-drawer" data-mobile-drawer>
+    <div class="mobile-drawer-list">
+      <a class="mobile-drawer-link is-active" href="index.html" data-i18n="nav.mobileHome">概览首页</a>
+      <a class="mobile-drawer-link" href="gallery.html" data-i18n="nav.mobileGallery">3D 样件展厅</a>
+      <a class="mobile-drawer-link" href="specs.html" data-i18n="nav.mobileSpecs">硬件型号与 C-SDK v1.2</a>
+      <a class="mobile-drawer-link" href="download.html" data-i18n="nav.mobileDownload">下载器与更新日志</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         板块 1：首屏苹果/徕卡画报主视觉 + v1.3.3.11 新引擎核心亮点
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner reveal">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="home.eyebrow">MSscan3D v1.3.3.11 · 纯 C++17 / Qt6 + 自研原生 3D 引擎</span>
+          </span>
+
+          <h1 class="display-title" data-i18n="home.title">微米所见，皆可精密复现。</h1>
+
+          <p class="lead-text" data-i18n="home.lead">
+            全新换装自研原生 3D 计算渲染引擎，整包瘦身 80%。从双目硬触发抗反光采集、一键精确 NURBS 曲面，到 Scan-to-CAD 偏差质检与开放 C-SDK v1.2，一气呵成。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="download.html">
+              <span data-i18n="home.btnDownload">获取官方下载器 (367 KB)</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="gallery.html" data-i18n="home.btnGallery">在线把玩 3D 样件</a>
+            <a class="btn btn-secondary btn-lg" href="specs.html" data-i18n="home.btnSpecs">硬件配置与 SDK</a>
+          </div>
+        </div>
+
+        <!-- 主题联动软件画框：切换整站浅色/深色时，软件工作台截图同步无缝换肤 -->
+        <div class="hero-stage reveal">
+          <div class="stage-chrome">
+            <div class="chrome-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="chrome-title">MSscan3D v1.3.3.11 · Native 3D Engine (D3D9Ex) · 1,773,977 Triangles</div>
+            <span class="chrome-pill" data-i18n="home.stagePill">试试右上角一键换肤 ↗</span>
+          </div>
+
+          <div class="theme-sync-media">
+            <img class="img-light" src="assets/images/v11/compare_light.webp" alt="MSscan3D 明亮浅色工业工作台界面" width="1600" height="1000" />
+            <img class="img-dark" src="assets/images/v11/compare_dark.webp" alt="MSscan3D 深色暗夜工业工作台界面" width="1600" height="1000" />
+          </div>
+        </div>
+
+        <!-- 4 格精密核心指标条（全部对齐 v1.3.3.11 实测基准） -->
+        <div class="hero-metrics reveal">
+          <div class="metric-item">
+            <div class="metric-value mono-num">0.005 mm</div>
+            <div class="metric-label" data-i18n="home.m1Label">1200C 旗舰极限精度（5 微米）</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value mono-num">367 KB</div>
+            <div class="metric-label" data-i18n="home.m2Label">二合一官方下载器（在线装 / 存离线包）</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value mono-num" data-i18n="home.m3Value">659 万面</div>
+            <div class="metric-label" data-i18n="home.m3Label">自研 3D 引擎 0.36s 智能连通选区</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value mono-num" data-i18n="home.m4Value">8 国语言</div>
+            <div class="metric-label" data-i18n="home.m4Label">61 项 C-SDK 接口 + 87+ 自动化脚本</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         板块 2：日式便当盒（Bento Grid）新引擎核心能力矩阵
+         ==================================================================== -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="home.capEyebrow">自研原生 3D 引擎 · v1.3.3.11</span>
+          <h2 class="section-title" data-i18n="home.capTitle">把整套精密三维实验室，<br />浓缩进一个轻量清爽工作台。</h2>
+          <p class="lead-text" data-i18n="home.capLead">底层彻底切换为纯 C++ 自研 3D 引擎，内置摄影棚三点光、一键 NURBS 精确曲面、智能选区与增量在线更新。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- 大格（7 列）：双目结构光 + 过曝自愈 HDR -->
+          <article class="bento-card bento-span-7 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <path d="M7 12h10" />
+                </svg>
+              </div>
+              <h3 class="card-title" data-i18n="home.b1Title">双目相移结构光 · 过曝自愈 & 无失真 HDR</h3>
+              <p data-i18n="home.b1Desc">微秒级 TTL 硬件同步触发，新增过曝削顶自愈解相与同档锁曝光 HDR，暗黑工件与金属反光特征一键干净还原，配合 Screened Poisson 高清精细合并消除卷边毛刺。</p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/images/v11/04_dental_fringe_dual.webp" alt="双目相机同步采集结构光正弦条纹实拍" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 中格（5 列）：一键精确 NURBS 曲面 & 逆向 CAD -->
+          <article class="bento-card bento-span-5 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <path d="M3.29 7 12 12l8.71-5M12 22V12" />
+                </svg>
+              </div>
+              <h3 class="card-title" data-i18n="home.b2Title">一键精确 NURBS 曲面 & 逆向 CAD</h3>
+              <p data-i18n="home.b2Desc">全新纯四边高阶 G1 光顺 B 样条拟合核、内置网格医生体检修复、套索删片、多切面草图与 6 自由度调节器，直出 STEP / IGES / DXF 实体数模。</p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/images/v11/16_reverse_cad.webp" alt="内置逆向建模切片与精确曲面工作台" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 中格（4 列）：Scan-to-CAD 与球杆仪精度核验 -->
+          <article class="bento-card bento-span-4 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3 class="card-title" data-i18n="home.b3Title">Scan-to-CAD & 球杆仪计量核验</h3>
+              <p data-i18n="home.b3Desc">原生导入 STEP/IGES 标称数模输出偏差色谱，支持标准球/圆柱/平面 3D 拟合与 VDI 2634 球杆仪二次校准。</p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/images/v11/09_dental_deviation.webp" alt="三维偏差色谱质检界面实拍" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 中格（4 列）：免装 App 手机无线遥控 -->
+          <article class="bento-card bento-span-4 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+              </div>
+              <h3 class="card-title" data-i18n="home.b4Title">免装 App · 手机扫码无线遥控</h3>
+              <p data-i18n="home.b4Desc">微信或浏览器扫码即连，站立调焦、控曝光、点动单双轴转台与远程开扫单手搞定。</p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/images/v11/14_mobile_remote_phones.webp" alt="手机局域网无线遥控扫描仪界面实拍" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 中格（4 列）：光机图卡编辑器 & 开放 C-SDK v1.2 -->
+          <article class="bento-card bento-span-4 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3 class="card-title" data-i18n="home.b5Title">光机图卡编辑 & C-SDK v1.2</h3>
+              <p data-i18n="home.b5Desc">支持 7 类自定义结构光条纹波形预览与精准烧录，内置 87+ 自动化脚本指令与 61 项开放 C API，全面支持 8 国语言。</p>
+              <div class="chip-list">
+                <span class="chip">Python</span>
+                <span class="chip">C++17</span>
+                <span class="chip">C# / .NET</span>
+                <span class="chip">8 国语言</span>
+              </div>
+            </div>
+            <div class="bento-media">
+              <img src="assets/images/v11/12_script_flow.webp" alt="可视化脚本流程编辑器界面" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         板块 3：左右拖拽双皮肤对比秀
+         ==================================================================== -->
+    <section class="section" id="dual-skin">
+      <div class="container">
+        <div class="split-layout">
+          <div class="reveal">
+            <span class="eyebrow" data-i18n="home.skinEyebrow">明暗双皮肤 · 昼夜护眼</span>
+            <h2 class="section-title" style="margin-top: 14px; margin-bottom: 16px;" data-i18n="home.skinTitle">白天通透如纸，<br />暗室沉静专注。</h2>
+            <p class="lead-text" data-i18n="home.skinLead">
+              全套纯矢量高 DPI 图标、双抽屉原地折叠布局、48 项可自定义快捷键与全局会话回退/前进系统，兼顾实验室明亮场景与暗室低眩光专注作业。
+            </p>
+            <div class="chip-list" style="margin-top: 20px;">
+              <span class="chip">Qt6 + 自研 D3D9Ex 渲染</span>
+              <span class="chip">全局 Ctrl+Z / Ctrl+Y 历史栈</span>
+              <span class="chip">48 项自定义快捷键</span>
+            </div>
+          </div>
+
+          <div class="compare-box reveal" data-compare-box>
+            <div class="compare-layer">
+              <img src="assets/images/v11/compare_dark.webp" alt="深色工业皮肤" loading="lazy" />
+            </div>
+            <div class="compare-layer compare-layer-top">
+              <img src="assets/images/v11/compare_light.webp" alt="明亮浅色皮肤" loading="lazy" />
+            </div>
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-handle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
+                </svg>
+              </div>
+            </div>
+            <span class="compare-badge compare-badge-left" data-i18n="home.skinBadgeL">明亮浅色工作台</span>
+            <span class="compare-badge compare-badge-right" data-i18n="home.skinBadgeR">深色暗室工作台</span>
+            <input class="compare-range" type="range" min="5" max="95" value="50" data-compare-range aria-label="拖动对比浅色与深色软件皮肤" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         板块 4：精选 3D 扫描样件实时把玩（首页单视窗轻量零卡顿）
+         ==================================================================== -->
+    <section class="section" id="featured-3d">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="home.s3dEyebrow">真实扫描样件 · 360° 交互把玩</span>
+          <h2 class="section-title" data-i18n="home.s3dTitle">不看渲染假图，直接转着看真网格。</h2>
+          <p class="lead-text" data-i18n="home.s3dLead">下方均为 MSscan3D 真机采集的轻量化三维实测模型，鼠标左键拖动旋转、滚轮放大检验表面细节。</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="reveal">
+            <div class="pill-tabs" role="tablist" aria-label="精选 3D 样件切换">
+              <button class="pill-tab is-active" type="button" role="tab" aria-selected="true"
+                data-model-src="assets/models/dental-cast.glb"
+                data-model-title="精密口腔牙模"
+                data-model-title-en="Precision Dental Cast"
+                data-model-tag="牙科医疗 · 微米级表面纹理"
+                data-model-tag-en="Dental · Micron Surface Detail"
+                data-model-desc="完整保留牙冠咬合面与牙龈边缘微细结构，无需涂粉，适合义齿数字化设计与偏差质检。"
+                data-model-desc-en="Captures occlusal fissures and gingival margins cleanly without spray, ready for digital prosthetics and deviation QA.">
+                精密牙模
+              </button>
+              <button class="pill-tab" type="button" role="tab" aria-selected="false"
+                data-model-src="assets/models/engine-housing.glb"
+                data-model-title="发动机铸铝外壳"
+                data-model-title-en="Cast Aluminum Engine Housing"
+                data-model-tag="汽车工业 · 复杂腔体逆向"
+                data-model-tag-en="Automotive · Complex Cavity Reverse CAD"
+                data-model-desc="涵盖深腔加强筋、法兰孔位与铸造倒角，一次多视角拼接直接用于逆向 CAD 重构。"
+                data-model-desc-en="Deep structural ribs, flange holes, and cast chamfers merged cleanly for direct reverse-CAD reconstruction.">
+                发动机外壳
+              </button>
+              <button class="pill-tab" type="button" role="tab" aria-selected="false"
+                data-model-src="assets/models/cnc-insert.glb"
+                data-model-title="CNC 硬质合金刀片"
+                data-model-title-en="CNC Carbide Cutting Insert"
+                data-model-tag="精密模具 · 锋利刃口捕获"
+                data-model-tag-en="Tooling · Sharp Edge Anti-Glare Capture"
+                data-model-desc="针对小尺寸金属反光刀具，清晰还原断屑槽曲面与微米级刃口几何轮廓。"
+                data-model-desc-en="Anti-glare HDR captures reflective chip-breaker geometry and razor-sharp carbide edge profiles.">
+                CNC 刀片
+              </button>
+              <button class="pill-tab" type="button" role="tab" aria-selected="false"
+                data-model-src="assets/models/precision-coin.glb"
+                data-model-title="高精度纪念硬币"
+                data-model-title-en="Micro-Relief Precision Coin"
+                data-model-tag="微特征验证 · 浮雕发丝级"
+                data-model-tag-en="Micro Metrology · Hairline Relief"
+                data-model-desc="极致考验光学分辨率的微浮雕标样，字迹笔画与浅浮雕轮廓锐利无涂抹。"
+                data-model-desc-en="Extreme optical resolution benchmark preserving fine embossed typography and shallow relief crisply.">
+                浮雕硬币
+              </button>
+            </div>
+
+            <div class="bento-card" style="margin-top: 20px;">
+              <div>
+                <span class="spec-tag" id="home-model-tag">牙科医疗 · 微米级表面纹理</span>
+                <h3 class="card-title" id="home-model-title" style="margin-top: 14px;">精密口腔牙模</h3>
+                <p id="home-model-desc">完整保留牙冠咬合面与牙龈边缘微细结构，无需涂粉，适合义齿数字化设计与偏差质检。</p>
+              </div>
+              <div>
+                <a class="btn btn-secondary" href="gallery.html">
+                  <span data-i18n="home.s3dAll">进入巨幕 3D 展厅（10 件样件）</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="model-stage-card reveal">
+            <div class="model-viewport">
+              <model-viewer
+                id="home-model-viewer"
+                src="assets/models/dental-cast.glb"
+                alt="MSscan3D 实时三维扫描样件"
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="1500"
+                shadow-intensity="0.8"
+                exposure="1.05"
+                interaction-prompt="none">
+                <div class="model-loading-slot" slot="poster">正在加载高精度三维网格...</div>
+              </model-viewer>
+              <span class="model-hint" data-i18n="home.s3dHint">左键旋转 · 滚轮缩放 · 右键平移</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         板块 5：底部高转化收口卡片
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="eyebrow" data-i18n="home.ctaEyebrow">准备开启高精度三维数字化？</span>
+          <h2 class="section-title" style="margin-top: 16px;" data-i18n="home.ctaTitle">1 秒领走 367 KB 官方下载器，或定制整机方案。</h2>
+          <p class="lead-text" data-i18n="home.ctaLead">一个极速下载器同时支持「在线一键直装」与「下载校验离线完整包」，兼顾联网办公与无网车间部署。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="download.html" data-i18n="home.ctaBtn1">前往下载中心</a>
+            <a class="btn btn-secondary btn-lg" href="https://item.taobao.com/item.htm?id=985724183171" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaBtn2">官方淘宝硬件店</a>
+            <a class="btn btn-secondary btn-lg" href="https://amos.alicdn.com/msg.aw?v=2&uid=ouyangxing3623301986&site=cntaobao&s=2&charset=UTF-8" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaBtn3">旺旺在线咨询</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全站统一极简页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-link" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                <path d="m2 17 10 5 10-5" />
+                <path d="m2 12 10 5 10-5" />
+              </svg>
+            </span>
+            <span>MSscan3D</span>
+          </a>
+          <p data-i18n="footer.tagline">纯 C++17 / Qt6 + 自研原生 3D 引擎工业级结构光三维扫描系统，专注微米级逆向与质检。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colProduct">产品导航</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.mobileHome">概览首页</a></li>
+            <li><a href="gallery.html" data-i18n="nav.gallery">3D 样件展厅</a></li>
+            <li><a href="specs.html" data-i18n="nav.specs">硬件与 SDK</a></li>
+            <li><a href="download.html" data-i18n="nav.download">下载与手册</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colSoftware">软件与开发</h4>
+          <ul>
+            <li><a href="https://gitee.com/ms3d/MSscan3D/releases/download/installer-default-v1.3.3.11/MSscan3D_Online_Setup.exe" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkOnline">官方极速下载器 (367 KB)</a></li>
+            <li><a href="https://github.com/ouyangxing3623301986/MSscan3D/releases/download/v1.1.0.0/MSscan3D_SDK_v1.1.zip" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkSdk">C-SDK 开发套件</a></li>
+            <li><a href="assets/docs/MSscan3D_manual_v1.2.pdf" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkManual">使用与开发完全手册 v1.2 (PDF)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colSupport">商务与支持</h4>
+          <ul>
+            <li><a href="https://item.taobao.com/item.htm?id=985724183171" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkTaobao">官方淘宝直营店</a></li>
+            <li><a href="https://amos.alicdn.com/msg.aw?v=2&uid=ouyangxing3623301986&site=cntaobao&s=2&charset=UTF-8" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkWangwang">阿里旺旺技术咨询</a></li>
+            <li><a href="https://github.com/ouyangxing3623301986/MSscan3D" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkGithub">GitHub 官方发布库</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copy">© 2027 MSscan3D · 模神三维光学系统</span>
+        <span data-i18n="footer.note">奶白画报 & 深空双皮肤模块化架构 · v1.3.3.11</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 先加载双语词典，再加载公共交互引擎 -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
