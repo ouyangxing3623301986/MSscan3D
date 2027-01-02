@@ -12,7 +12,7 @@
 
 window.MSSCAN_CONFIG = {
   apiBase: "https://msscan3d-analytics.msscan3d.workers.dev",
-  crispWebsiteId: "",
+  crispWebsiteId: "7562a842-a284-4378-b718-6f9544518a23",
   clarityId: "",
   githubRepo: "ouyangxing3623301986/MSscan3D"
 };
