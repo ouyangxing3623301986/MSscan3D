@@ -109,7 +109,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="download.html">
+            <a class="btn btn-primary btn-lg" href="download.html" data-track="intent:hero_download_cta">
               <span data-i18n="home.btnDownload">获取官方下载器 (367 KB)</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14m-7-7 7 7-7 7" />
@@ -410,9 +410,40 @@
           <p class="lead-text" data-i18n="home.ctaLead">一个极速下载器同时支持「在线一键直装」与「下载校验离线完整包」，兼顾联网办公与无网车间部署。</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="download.html" data-i18n="home.ctaBtn1">前往下载中心</a>
-            <a class="btn btn-secondary btn-lg" href="https://item.taobao.com/item.htm?id=985724183171" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaBtn2">官方淘宝硬件店</a>
-            <a class="btn btn-secondary btn-lg" href="https://amos.alicdn.com/msg.aw?v=2&uid=ouyangxing3623301986&site=cntaobao&s=2&charset=UTF-8" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaBtn3">旺旺在线咨询</a>
+            <a class="btn btn-secondary btn-lg" href="https://item.taobao.com/item.htm?id=985724183171" target="_blank" rel="noopener noreferrer" data-track="intent:taobao_store" data-i18n="home.ctaBtn2">官方淘宝硬件店</a>
+            <a class="btn btn-secondary btn-lg" href="https://amos.alicdn.com/msg.aw?v=2&uid=ouyangxing3623301986&site=cntaobao&s=2&charset=UTF-8" target="_blank" rel="noopener noreferrer" data-track="intent:wangwang_chat" data-i18n="home.ctaBtn3">旺旺在线咨询</a>
           </div>
+
+          <!-- 在线寄样试扫 / 咨询留资表单（提交后直接进入你的专属后台 admin.html） -->
+          <form class="lead-form-wrap" data-lead-form id="inquiry-form" novalidate>
+            <div style="margin-bottom: 16px;">
+              <h3 class="card-title" data-i18n="lead.title">在线预约免费寄样试扫 / 获取选型方案</h3>
+              <p class="body-muted" style="margin-top: 4px;" data-i18n="lead.sub">留下您的联系方式与想扫描的工件类型，技术工程师将直接联系您安排免费试扫并发送原始三维数据。</p>
+            </div>
+
+            <!-- 隐形防垃圾蜜罐字段 -->
+            <input class="hp-field" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="lead-form-grid">
+              <div class="form-field">
+                <label for="lead-name" data-i18n="lead.nameLabel">您的称呼 / 公司名</label>
+                <input class="form-input" id="lead-name" name="name" type="text" maxlength="60" required placeholder="例如：张工 / 某精密模具厂" />
+              </div>
+              <div class="form-field">
+                <label for="lead-contact" data-i18n="lead.contactLabel">微信号或手机号</label>
+                <input class="form-input" id="lead-contact" name="contact" type="text" maxlength="80" required placeholder="方便工程师发送试扫报告与样件" />
+              </div>
+              <div class="form-field is-full">
+                <label for="lead-desc" data-i18n="lead.descLabel">想扫描的工件尺寸 / 材质 / 精度需求</label>
+                <textarea class="form-textarea" id="lead-desc" name="part_desc" maxlength="500" required placeholder="例如：铝合金压铸件约 15cm，需要高精度逆向导出 STEP 数模或偏差质检..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-footer-row">
+              <span class="form-status" data-lead-status></span>
+              <button class="btn btn-primary" type="submit" data-i18n="lead.submit">提交试扫与咨询需求</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -449,17 +480,17 @@
         <div class="footer-col">
           <h4 data-i18n="footer.colSoftware">软件与开发</h4>
           <ul>
-            <li><a href="https://gitee.com/ms3d/MSscan3D/releases/download/installer-default-v1.3.3.11/MSscan3D_Online_Setup.exe" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkOnline">官方极速下载器 (367 KB)</a></li>
-            <li><a href="https://github.com/ouyangxing3623301986/MSscan3D/releases/download/v1.1.0.0/MSscan3D_SDK_v1.1.zip" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkSdk">C-SDK 开发套件</a></li>
-            <li><a href="assets/docs/MSscan3D_manual_v1.2.pdf" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkManual">使用与开发完全手册 v1.2 (PDF)</a></li>
+            <li><a href="https://gitee.com/ms3d/MSscan3D/releases/download/installer-default-v1.3.3.11/MSscan3D_Online_Setup.exe" target="_blank" rel="noopener noreferrer" data-track="download:gitee_downloader" data-i18n="footer.linkOnline">官方极速下载器 (367 KB)</a></li>
+            <li><a href="https://github.com/ouyangxing3623301986/MSscan3D/releases/download/v1.1.0.0/MSscan3D_SDK_v1.1.zip" target="_blank" rel="noopener noreferrer" data-track="download:sdk_zip" data-i18n="footer.linkSdk">C-SDK 开发套件</a></li>
+            <li><a href="assets/docs/MSscan3D_manual_v1.2.pdf" target="_blank" rel="noopener noreferrer" data-track="download:manual_pdf" data-i18n="footer.linkManual">使用与开发完全手册 v1.2 (PDF)</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4 data-i18n="footer.colSupport">商务与支持</h4>
           <ul>
-            <li><a href="https://item.taobao.com/item.htm?id=985724183171" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkTaobao">官方淘宝直营店</a></li>
-            <li><a href="https://amos.alicdn.com/msg.aw?v=2&uid=ouyangxing3623301986&site=cntaobao&s=2&charset=UTF-8" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkWangwang">阿里旺旺技术咨询</a></li>
+            <li><a href="https://item.taobao.com/item.htm?id=985724183171" target="_blank" rel="noopener noreferrer" data-track="intent:taobao_store" data-i18n="footer.linkTaobao">官方淘宝直营店</a></li>
+            <li><a href="https://amos.alicdn.com/msg.aw?v=2&uid=ouyangxing3623301986&site=cntaobao&s=2&charset=UTF-8" target="_blank" rel="noopener noreferrer" data-track="intent:wangwang_chat" data-i18n="footer.linkWangwang">阿里旺旺技术咨询</a></li>
             <li><a href="https://github.com/ouyangxing3623301986/MSscan3D" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkGithub">GitHub 官方发布库</a></li>
           </ul>
         </div>
@@ -472,7 +503,9 @@
     </div>
   </footer>
 
-  <!-- 先加载双语词典，再加载公共交互引擎 -->
+  <!-- 统计配置 + 零卡顿埋点 + 双语词典 + 公共交互引擎 -->
+  <script src="js/site-config.js"></script>
+  <script src="js/tracker.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>

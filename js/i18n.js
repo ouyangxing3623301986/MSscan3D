@@ -147,7 +147,15 @@
     "dl.logEyebrow": "Native Engine Milestones",
     "dl.logTitle": "v1.3.3.11 Release Changelog",
     "dl.faqEyebrow": "Quick Answers",
-    "dl.faqTitle": "Installation & Usage FAQ"
+    "dl.faqTitle": "Installation & Usage FAQ",
+
+    /* 在线寄样试扫与咨询留资表单 */
+    "lead.title": "Book a Free Sample Scan / Hardware Consultation",
+    "lead.sub": "Leave your contact and part details — an engineer will reach out to arrange a free test scan and send raw 3D mesh data.",
+    "lead.nameLabel": "Your Name / Company",
+    "lead.contactLabel": "WeChat / Phone / Email",
+    "lead.descLabel": "Part Dimensions, Material & Accuracy Target",
+    "lead.submit": "Submit Request"
   };
 
   /* 保存 HTML 原始中文文本，切回中文时 100% 精准复原 */

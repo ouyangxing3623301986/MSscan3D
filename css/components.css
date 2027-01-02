@@ -974,6 +974,102 @@ model-viewer[loaded] .model-loading-slot {
   margin: 14px auto 28px;
 }
 
+/* -------------------- 10.1 免费寄样试扫 / 咨询留资表单 -------------------- */
+.lead-form-wrap {
+  max-width: 720px;
+  margin: 32px auto 0;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  text-align: left;
+}
+
+.lead-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.92rem;
+  transition: border-color var(--duration-fast) var(--ease-apple),
+              box-shadow var(--duration-fast) var(--ease-apple);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+/* 蜜罐防机器人字段：对人类视觉完全隐藏，只诱捕自动填表爬虫 */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-footer-row {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-status {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  min-height: 1.4em;
+}
+
+.form-status.is-ok    { color: var(--status-ok); font-weight: 600; }
+.form-status.is-warn  { color: var(--status-warn); font-weight: 550; }
+.form-status.is-error { color: #ef4444; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .lead-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* -------------------- 11. 底部轻量提示条（Toast） -------------------- */
 .toast {
   position: fixed;

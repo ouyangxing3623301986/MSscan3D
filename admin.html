@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 禁止搜索引擎收录后台入口页 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>数据与留资管理后台 · MSscan3D</title>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("msscan3d_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<!-- data-no-track 确保你自己看后台时不会被统计成前台访客 -->
+<body data-no-track>
+
+  <!-- 简洁后台顶栏 -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="后台导航">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg>
+        </span>
+        <span>MSscan3D</span>
+        <span class="brand-badge">Admin</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换浅色或深色外观" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          <span class="label-dark">深色</span>
+          <span class="label-light">浅色</span>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="index.html">返回官网</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <div class="container">
+
+      <!-- ==================================================================
+           视图 1：安全登录门禁（口令由 Cloudflare 云端校验，前端绝不存密码）
+           ================================================================== -->
+      <section class="login-gate" id="admin-login-view">
+        <div class="login-gate-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>私有管理中心</span>
+          <h1>登录 MSscan3D 后台</h1>
+          <p class="body-muted">实时查看官网浏览量、下载器点击流水、淘宝/旺旺意向与客户寄样留资。</p>
+        </div>
+
+        <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-field">
+            <label for="input-api-base">云端统计后端地址（Cloudflare Worker URL）</label>
+            <input class="form-input mono-num" id="input-api-base" type="url" placeholder="https://msscan3d-analytics.xxx.workers.dev" />
+          </div>
+
+          <div class="form-field">
+            <label for="input-password">管理员口令（由后端 Secret 加密校验）</label>
+            <input class="form-input" id="input-password" type="password" autocomplete="current-password" placeholder="请输入管理员口令" />
+          </div>
+
+          <p class="form-status" id="login-status"></p>
+
+          <button class="btn btn-primary" type="submit" style="width: 100%;">安全登录后台</button>
+        </form>
+
+        <div class="login-divider">尚未部署云端后端？可先体验</div>
+
+        <button class="btn btn-secondary" type="button" id="btn-enter-demo" style="width: 100%;">
+          演练预览后台（同步显示 GitHub 真实下载数）
+        </button>
+      </section>
+
+      <!-- ==================================================================
+           视图 2：后台主数据看板
+           ================================================================== -->
+      <section id="admin-dashboard-view" style="display: none;">
+        <!-- 演练模式诚实提示横幅 -->
+        <div class="admin-banner" id="demo-banner" style="display: none;">
+          <span><strong>当前为演练预览模式：</strong>下方浏览与留资为示例数据；右侧 GitHub Releases 卡片为实时拉取的真实下载总数。部署 Cloudflare Worker 后登录即可切换 100% 真实云端数据。</span>
+          <button class="btn btn-secondary btn-sm" type="button" id="btn-exit-demo">去填后端登录</button>
+        </div>
+
+        <!-- 顶栏控制区：时间范围 + 刷新 + 退出 -->
+        <div class="admin-topbar">
+          <div>
+            <h1 style="font-size: 1.65rem;">运营与下载监控看板</h1>
+            <p class="body-muted">实时掌控官网访问流量、367KB 下载器点击与寄样试扫客户需求。</p>
+          </div>
+          <div class="admin-controls">
+            <button class="pill-tab is-active" type="button" data-range-days="7">近 7 天</button>
+            <button class="pill-tab" type="button" data-range-days="30">近 30 天</button>
+            <button class="pill-tab" type="button" data-range-days="90">近 90 天</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="btn-refresh">刷新</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="btn-logout">退出登录</button>
+          </div>
+        </div>
+
+        <!-- 4 大核心 KPI 指标卡片 -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>页面浏览量 (PV)</span></div>
+            <div class="kpi-num" id="kpi-pv">0</div>
+            <div class="kpi-sub" id="kpi-pv-sub">今日 0 · 累计 0</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label"><span>独立访客 (UV)</span></div>
+            <div class="kpi-num" id="kpi-uv">0</div>
+            <div class="kpi-sub" id="kpi-uv-sub">今日 0 · 累计 0</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label"><span>下载按钮点击</span></div>
+            <div class="kpi-num" id="kpi-dl" style="color: var(--status-ok);">0</div>
+            <div class="kpi-sub" id="kpi-dl-sub">今日 0 · 累计 0</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span>淘宝/旺旺意向</span>
+              <span class="badge-alert" id="kpi-unread-badge" style="display: none;">0 条待跟进</span>
+            </div>
+            <div class="kpi-num" id="kpi-intent" style="color: var(--accent);">0</div>
+            <div class="kpi-sub" id="kpi-intent-sub">累计留资 0 条</div>
+          </div>
+        </div>
+
+        <!-- 趋势图 + GitHub Releases 实时真实下载数 -->
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>每日访问与下载趋势</h2>
+              <div class="trend-legend">
+                <span><i class="legend-dot" style="background: var(--accent);"></i>浏览 PV</span>
+                <span><i class="legend-dot" style="background: var(--status-ok);"></i>下载点击</span>
+              </div>
+            </div>
+            <div class="trend-bars" id="trend-chart"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>GitHub Releases 官方真实下载计数</h2>
+              <span class="spec-tag">累计 <strong class="mono-num" id="gh-total-downloads">-</strong> 次</span>
+            </div>
+            <div class="spec-list" id="gh-release-list"></div>
+          </div>
+        </div>
+
+        <!-- 3 大功能标签页 -->
+        <div class="admin-tabs">
+          <button class="pill-tab is-active" type="button" data-admin-tab="pane-analytics">流量与下载明细</button>
+          <button class="pill-tab" type="button" data-admin-tab="pane-leads">寄样试扫与客户留资</button>
+          <button class="pill-tab" type="button" data-admin-tab="pane-setup">云端与 Clarity 接入状态</button>
+        </div>
+
+        <!-- 标签页 1：流量与下载明细 -->
+        <div class="admin-pane is-active" id="pane-analytics">
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <div class="panel-card">
+              <div class="panel-head"><h2>下载项目排行</h2></div>
+              <div class="rank-list" id="rank-downloads"></div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-head"><h2>热门访问页面</h2></div>
+              <div class="rank-list" id="rank-pages"></div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-head"><h2>访客城市分布</h2></div>
+              <div class="rank-list" id="rank-cities"></div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-head"><h2>商业咨询意向点击</h2></div>
+              <div class="rank-list" id="rank-intents"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head"><h2>最近实时行为流水（最新 60 条）</h2></div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>时间（北京时间）</th>
+                    <th>类型</th>
+                    <th>动作 / 页面</th>
+                    <th>访客地区</th>
+                    <th>设备</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-events-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 标签页 2：客户寄样试扫与留资跟进 -->
+        <div class="admin-pane" id="pane-leads">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>客户寄样试扫 & 在线咨询清单</h2>
+              <div class="admin-controls">
+                <input class="form-input" id="lead-search" type="search" placeholder="搜索称呼 / 手机 / 工件..." style="width: 220px; padding: 7px 12px;" />
+                <button class="btn btn-primary btn-sm" type="button" id="btn-export-csv">导出 Excel (CSV)</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>提交时间</th>
+                    <th>称呼 / 公司</th>
+                    <th>微信 / 手机号</th>
+                    <th>待扫工件与需求</th>
+                    <th>地区</th>
+                    <th>跟进状态</th>
+                  </tr>
+                </thead>
+                <tbody id="leads-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 标签页 3：后端与微软 Clarity 接入状态 -->
+        <div class="admin-pane" id="pane-setup">
+          <div class="panel-card">
+            <div class="panel-head"><h2>系统接入体检</h2></div>
+            <div class="spec-list">
+              <div class="spec-row"><span>Cloudflare 统计后端</span><strong id="cfg-api-status">-</strong></div>
+              <div class="spec-row"><span>微软 Clarity 热力图与录屏</span><strong id="cfg-clarity-status">-</strong></div>
+              <div class="spec-row"><span>私有后端源码目录</span><strong class="mono-num">backend/cloudflare-worker/（已加入 .gitignore 绝不公开）</strong></div>
+              <div class="spec-row"><span>安全鉴权机制</span><strong>SHA-256 恒定时间密码校验 + 12h HMAC-SHA256 令牌</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

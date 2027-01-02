@@ -30,7 +30,8 @@ Msscan_1200C_FEA_方案说明书.html
 物理光栅*.pdf
 可调式-*.pdf
 
-# 排除本地工具、临时草稿与历史备份
+# 排除本地工具、临时草稿、私有后端源码与历史备份
+backend/
 download_gh.ps1
 gh_cli/
 scratch/

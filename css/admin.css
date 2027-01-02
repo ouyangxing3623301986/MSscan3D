@@ -1,0 +1,333 @@
+/* ============================================================================
+ * MSscan3D 官网 · 专属后台管理中心样式 (css/admin.css)
+ * ----------------------------------------------------------------------------
+ * 完全复用 tokens.css 的奶白/深空双皮肤设计语言，打造苹果级简洁数据工作台。
+ * ============================================================================ */
+
+.admin-shell {
+  min-height: 100vh;
+  padding-top: 96px;
+  padding-bottom: 64px;
+}
+
+/* -------------------- 1. 安全登录门禁卡片 -------------------- */
+.login-gate {
+  max-width: 460px;
+  margin: clamp(28px, 8vh, 80px) auto;
+  padding: clamp(28px, 4vw, 38px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-gate-head {
+  text-align: center;
+}
+
+.login-gate-head h1 {
+  font-size: 1.55rem;
+  margin-top: 14px;
+  margin-bottom: 8px;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+/* -------------------- 2. 顶部操作工具栏 & 提示横幅 -------------------- */
+.admin-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-ring);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* -------------------- 3. 四大核心指标 KPI 卡片 -------------------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-num {
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.kpi-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.badge-alert {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+}
+
+/* -------------------- 4. 后台面板卡片 & 轻量趋势柱状图 -------------------- */
+.panel-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.panel-head h2 {
+  font-size: 1.08rem;
+}
+
+/* 限制 GitHub 发行附件列表高度，让左右两张核心卡片高度对称平衡 */
+#gh-release-list {
+  max-height: 215px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.admin-pane {
+  display: none;
+}
+
+.admin-pane.is-active {
+  display: block;
+}
+
+/* 纯 CSS 7日趋势柱状图：零第三方图表库卡顿，清晰直观 */
+.trend-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(38px, 1fr));
+  align-items: end;
+  gap: 10px;
+  height: 180px;
+  padding-top: 22px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.trend-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+
+.trend-bar-stack {
+  width: 100%;
+  max-width: 34px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.bar-pv,
+.bar-dl {
+  width: 12px;
+  min-height: 4px;
+  border-radius: 6px 6px 2px 2px;
+  transition: height 400ms var(--ease-apple);
+}
+
+.bar-pv { background: var(--accent); }
+.bar-dl { background: var(--status-ok); }
+
+.trend-day {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding-bottom: 8px;
+}
+
+.trend-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+
+/* 横向排行进度条列表 */
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rank-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rank-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.rank-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.rank-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+/* -------------------- 5. 明细流水表与客户留资表 -------------------- */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.data-table th {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tag-pill {
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag-download { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+.tag-intent   { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+.tag-pageview { background: var(--accent-soft); color: var(--accent); }
+
+.status-select {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
