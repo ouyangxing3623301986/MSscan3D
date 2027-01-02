@@ -94,6 +94,34 @@
   }
 
   /* --------------------------------------------------------------------------
+   * 3.1 按需加载 Crisp 免费网页实时聊天对话框（仅当配置了 crispWebsiteId 时激活）
+   *     访客免登淘宝，直接在官网右下角或点「在线咨询」按钮即可实时打字发图！
+   * -------------------------------------------------------------------------- */
+  function initCrispChat() {
+    var wid = String(cfg.crispWebsiteId || "").trim();
+    if (wid && /^[0-9a-fA-F-]{32,40}$/.test(wid)) {
+      window.$crisp = [];
+      window.CRISP_WEBSITE_ID = wid;
+      var s = document.createElement("script");
+      s.src = "https://client.crisp.chat/l.js";
+      s.async = 1;
+      document.head.appendChild(s);
+    }
+
+    /* 拦截所有带 data-open-chat 的“在线咨询”按钮：
+       - 若已配置 Crisp，原地弹出网页实时聊天框；
+       - 若暂未填 Crisp ID，自动平稳跳转到首页留资咨询表单，绝不报错或串号。 */
+    document.querySelectorAll("[data-open-chat]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        if (wid && Array.isArray(window.$crisp)) {
+          e.preventDefault();
+          window.$crisp.push(["do", "chat:open"]);
+        }
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
    * 4. 接管「在线寄样试扫 / 咨询留资」表单提交
    * -------------------------------------------------------------------------- */
   function initLeadForms() {
@@ -184,6 +212,7 @@
     sendEvent("pageview", currentPath());
     bindTrackClicks();
     initClarity();
+    initCrispChat();
     initLeadForms();
   });
 })();

@@ -23,7 +23,8 @@
     "sdk_zip": "C-SDK 开发套件 (.zip)",
     "manual_pdf": "使用与开发完全手册 v1.2 (PDF)",
     "taobao_store": "点击官方淘宝硬件店",
-    "wangwang_chat": "点击阿里旺旺在线咨询",
+    "wangwang_chat": "点击旺旺咨询（历史）",
+    "live_chat": "点击网页实时在线客服",
     "hero_download_cta": "首页顶部点击获取下载器"
   };
 
@@ -320,6 +321,10 @@
     }
     if ($("cfg-clarity-status")) {
       $("cfg-clarity-status").textContent = clarityVal ? ("已激活：ID " + clarityVal) : "已预留开关（去 clarity.microsoft.com 获取 10 位 ID 填入即可开启热力图）";
+    }
+    var crispVal = cfg.crispWebsiteId || "";
+    if ($("cfg-crisp-status")) {
+      $("cfg-crisp-status").textContent = crispVal ? ("已激活实时对话框：" + crispVal) : "待填入 Website ID（去 app.crisp.chat 免费注册获取 UUID 填入 js/site-config.js 即刻弹出聊天泡泡）";
     }
   }
 
