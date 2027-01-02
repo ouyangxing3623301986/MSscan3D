@@ -25,6 +25,9 @@
 
   /* --------------------------------------------------------------------------
    * 1. 上报单条行为事件（若 apiBase 未配置则静默跳过，0 控制台报错）
+   *    使用 text/plain + credentials: omit + keepalive: true：
+   *    既无需额外的 OPTIONS 预检请求（速度翻倍、绝不触发 CORS 凭据报错），
+   *    又能在页面跳转或点下载瞬间稳稳送达云端！
    * -------------------------------------------------------------------------- */
   function sendEvent(type, name) {
     if (!apiBase || !type || !name) return;
@@ -38,21 +41,13 @@
 
     var endpoint = apiBase + "/api/collect";
 
-    /* 优先使用浏览器原生的 sendBeacon（页面跳转或点下载时也能稳稳送达，绝不丢失） */
-    try {
-      if (navigator.sendBeacon) {
-        var blob = new Blob([payload], { type: "application/json" });
-        if (navigator.sendBeacon(endpoint, blob)) return;
-      }
-    } catch (e) {}
-
-    /* 兜底使用 keepalive 异步 fetch */
     try {
       fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: payload,
-        keepalive: true
+        keepalive: true,
+        credentials: "omit"
       }).catch(function () {});
     } catch (e) {}
   }
@@ -100,8 +95,14 @@
   function initCrispChat() {
     var wid = String(cfg.crispWebsiteId || "").trim();
     if (wid && /^[0-9a-fA-F-]{32,40}$/.test(wid)) {
-      window.$crisp = [];
+      window.$crisp = window.$crisp || [];
       window.CRISP_WEBSITE_ID = wid;
+
+      /* 只要访客在 Crisp 聊天框内发出真实消息，自动向专属后台记一笔「客户发起了实时对话」 */
+      window.$crisp.push(["on", "message:sent", function () {
+        sendEvent("intent", "crisp_msg_sent");
+      }]);
+
       var s = document.createElement("script");
       s.src = "https://client.crisp.chat/l.js";
       s.async = 1;
@@ -109,11 +110,10 @@
     }
 
     /* 拦截所有带 data-open-chat 的“在线咨询”按钮：
-       - 若已配置 Crisp，原地弹出网页实时聊天框；
-       - 若暂未填 Crisp ID，自动平稳跳转到首页留资咨询表单，绝不报错或串号。 */
+       注意 Crisp 加载后会把 window.$crisp 替换为内置对象，因此必须检测 push 方法而非 Array.isArray */
     document.querySelectorAll("[data-open-chat]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
-        if (wid && Array.isArray(window.$crisp)) {
+        if (wid && window.$crisp && typeof window.$crisp.push === "function") {
           e.preventDefault();
           window.$crisp.push(["do", "chat:open"]);
         }

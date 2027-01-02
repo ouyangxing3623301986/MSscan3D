@@ -25,6 +25,7 @@
     "taobao_store": "点击官方淘宝硬件店",
     "wangwang_chat": "点击旺旺咨询（历史）",
     "live_chat": "点击网页实时在线客服",
+    "crisp_msg_sent": "访客在实时对话框发送了消息",
     "hero_download_cta": "首页顶部点击获取下载器"
   };
 
